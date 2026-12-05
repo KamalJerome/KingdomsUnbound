@@ -131,21 +131,15 @@ namespace Kingdoms
         {
             var row = Rect(parent, "Quest Objective", TopLeft, new(16, -y), new(439, 42));
             Fill(row, Card, false);
-            var box = Rect(row, "Checkbox", TopLeft, new(10, -10), new(18, 18));
-            Fill(box, Gold, false);
-            Fill(Rect(box, "Checkbox Interior", TopLeft, new(1, -1), new(16, 16)), Ink, false);
-            var check = Rect(box, "Green Check", UiCenter, Vector2.zero, new(16, 16));
-            var shortStroke = Rect(check, "Short Stroke", UiCenter, new(-3.5f, -1.5f), new(6, 2.5f));
-            var longStroke = Rect(check, "Long Stroke", UiCenter, new(2, 0), new(11, 2.5f));
-            shortStroke.localRotation = Quaternion.Euler(0, 0, -45);
-            longStroke.localRotation = Quaternion.Euler(0, 0, 48);
-            Fill(shortStroke, QuestGreen, false);
-            Fill(longStroke, QuestGreen, false);
+            var box = ImageAt(row, "Checkbox", 7, 7, 24, 24);
+            ShowArt(box, game.Catalog.checkboxEmblem, 24, 24);
+            var tick = ImageAt(row, "Green Check", 8, 8, 22, 22);
+            ShowArt(tick, game.Catalog.checkmarkEmblem, 22, 22);
             var count = Label(row, "", 15, 353, 4, 77, 29, Muted, singleLine: true);
             count.alignment = TextAlignmentOptions.Right;
             return new QuestGoal
             {
-                Row = row, Check = check, Progress = ProgressBar(row, 37, 33, 392, 5), Count = count,
+                Row = row, Check = tick.rectTransform, Progress = ProgressBar(row, 37, 33, 392, 5), Count = count,
                 Title = Label(row, "", 17, 37, 4, 312, 29, Cream, singleLine: true)
             };
         }

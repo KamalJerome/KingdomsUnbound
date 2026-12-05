@@ -22,6 +22,7 @@ public static class StarterHudArt
     public static void Bind(KingdomCatalog catalog)
     {
         catalog.woodIcon = RequireTexture("Assets/Art/Icons/Wood Icon.png");
+        catalog.coinIcon = RequireTexture("Assets/Art/Icons/Coin Icon.png");
         catalog.stoneIcon = RequireTexture("Assets/Art/Icons/Stone Icon.png");
         catalog.wheatIcon = RequireTexture("Assets/Art/Icons/Wheat Icon.png");
         catalog.ironOreIcon = RequireTexture("Assets/Art/Icons/Iron Ore Icon.png");
@@ -38,7 +39,10 @@ public static class StarterHudArt
         catalog.economyEmblem = Emblem("Stacked_Boxes");
         catalog.crownEmblem = Emblem("Crown");
         catalog.shieldEmblem = Emblem("Shield");
+        catalog.decorationsEmblem = Emblem("Decorations");
+        BindControlEmblems(catalog);
         catalog.layoutShader = Shader.Find("Kingdoms/Layout Overlay");
+        catalog.constructionFlourishShader = Shader.Find("Kingdoms/Construction Flourish");
 
         foreach (var item in catalog.buildings)
         {
@@ -54,6 +58,21 @@ public static class StarterHudArt
             for (int i = 0; i < item.heroPreviews.Length; i++)
                 item.heroPreviews[i] = FindHero(item.models[0], i + 1);
         }
+    }
+
+    internal static void BindControlEmblems(KingdomCatalog catalog)
+    {
+        Texture2D Emblem(string name) => RequireTexture($"Assets/Art/Icons/Emblems/{name}.png");
+        catalog.worldEmblem = Emblem("Internet_Globe");
+        catalog.focusEmblem = Emblem("Eye");
+        catalog.gridEmblem = Emblem("Grid_3x3");
+        catalog.infoEmblem = Emblem("Info");
+        catalog.profileEmblem = Emblem("Profile_Placeholder");
+        catalog.checkboxEmblem = Emblem("Square_Outline");
+        catalog.checkmarkEmblem = Emblem("Green_Tick");
+        catalog.actionRingEmblem = Emblem("Circle_Outline");
+        catalog.previousEmblem = Emblem("Chevron_Left");
+        catalog.nextEmblem = Emblem("Chevron_Right");
     }
 
     static TMP_SpriteAsset ResourceSprites()
@@ -118,6 +137,8 @@ public static class StarterHudArt
             _ => assetName
         };
         string folder = $"Assets/Art/Buildings/{categoryFolder}/Tier{tier:00}/Previews";
+        string hero = $"{folder}/{assetName}_T{tier}_Hero.png";
+        if (File.Exists(hero)) return RequireTexture(hero);
         var path = Directory.EnumerateFiles(folder, "*_Hero.png").Single();
         return RequireTexture(path.Replace('\\', '/'));
     }

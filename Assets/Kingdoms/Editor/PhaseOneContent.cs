@@ -11,14 +11,13 @@ public static class PhaseOneContent
     static readonly Color Stone = new(.56f, .51f, .42f);
     static readonly Color Limestone = new(.76f, .69f, .54f);
     static readonly Color Timber = new(.30f, .17f, .095f);
-    static readonly Color Plaster = new(.84f, .70f, .46f);
-    static readonly Color Blue = new(.15f, .32f, .40f);
     static readonly Color Red = new(.53f, .18f, .13f);
     static readonly Color Gold = new(.84f, .59f, .23f);
     static readonly Color Leaves = new(.29f, .46f, .19f);
     static readonly Color Water = new(.17f, .52f, .58f);
     static readonly float[] ResearchUpgrades = { 20, 25, 35, 40, 50, 60, 75, 90 };
     const float GrassHeight = .035f;
+    const float ResearchGrassHeight = .001f;
 
     [MenuItem("Tools/Kingdoms Unbound/Bind Phase 1 Content")]
     public static void Bind()
@@ -33,39 +32,46 @@ public static class PhaseOneContent
     internal static void Bind(KingdomCatalog catalog, bool refreshPreviews = false)
     {
         Add("academy", "Academy", "A hall for scholars and the kingdom's records. The research tree will open in a later phase.",
-            new(10, 8), 3, new Work(64, 50, 40), Academy);
+            new(10, 8), 3, new Work(64, 50, 40), () => new[]
+            {
+                StarterKingdomAuthoring.TierPrefab("Academy", 1, BuildAcademyT1Prefab.CreatePrefab),
+                StarterKingdomAuthoring.TierPrefab("Academy", 2, BuildAcademyT2Prefab.CreatePrefab)
+            });
         Add("military_camp", "Military Camp", "A drill yard and command post. Military research will open in a later phase.",
-            new(10, 8), 4, new Work(66, 52, 40), Camp);
-        Add("garden", "Garden", "A planted courtyard that adds 3 public order.", new(2, 2), 1, new Work(12, 6), Garden, true);
-        Add("statue", "Statue", "A carved steward that adds 4 public order.", new(2, 2), 1, new Work(4, 16), Statue, true);
-        Add("fountain", "Fountain", "A stone fountain that adds 5 public order.", new(3, 3), 1, new Work(12, 22), Fountain, true);
-        Add("flag_decoration", "Flag", "A heraldic banner that adds 1 public order.", Vector2Int.one, 1, new Work(8, 4), Flag, true);
+            new(10, 8), 4, new Work(66, 52, 40), () => new[]
+            {
+                StarterKingdomAuthoring.TierPrefab("MilitaryCamp", 1, BuildMilitaryCampT1Prefab.CreatePrefab),
+                StarterKingdomAuthoring.TierPrefab("MilitaryCamp", 2, BuildMilitaryCampT2Prefab.CreatePrefab)
+            });
+        AddOrnament("garden", "Garden", "A planted courtyard that adds 3 public order.", new(2, 2), new Work(12, 6), Garden);
+        AddOrnament("statue", "Statue", "A carved steward that adds 4 public order.", new(2, 2), new Work(4, 16), Statue);
+        AddOrnament("fountain", "Fountain", "A stone fountain that adds 5 public order.", new(3, 3), new Work(12, 22), Fountain);
+        AddOrnament("flag_decoration", "Flag", "A heraldic banner that adds 1 public order.", Vector2Int.one, new Work(8, 4), Flag);
+
+        void AddOrnament(string id, string title, string description, Vector2Int size, Work construction, Action<Model> make) =>
+            Add(id, title, description, size, 1, construction,
+                () => new[] { AuthorOrnament(title, size, make, refreshPreviews) }, true);
 
         void Add(string id, string title, string description, Vector2Int size, int castle, Work construction,
-            Action<Model, int> make, bool ornament = false)
+            Func<GameObject[]> loadModels, bool ornament = false)
         {
             var existing = catalog.buildings.FirstOrDefault(item => item.id == id);
             if (existing != null && !refreshPreviews) return;
-            string name = title.Replace(" ", "");
-            int tiers = ornament ? 1 : 2;
-            var models = new GameObject[tiers];
-            var heroes = new Texture2D[tiers];
-            for (int i = 0; i < tiers; i++)
-            {
-                models[i] = Author(name, size, i + 1, make, refreshPreviews);
-                heroes[i] = StarterHudArt.FindHero(models[i], i + 1);
-            }
+            var models = loadModels();
+            var heroes = models.Select((model, index) => StarterHudArt.FindHero(model, index + 1)).ToArray();
+            float grassHeight = ornament ? GrassHeight : ResearchGrassHeight;
             if (existing != null)
             {
                 existing.models = models;
                 existing.heroPreviews = heroes;
+                existing.grassHeight = grassHeight;
                 return;
             }
             catalog.buildings = catalog.buildings.Append(new BuildingDefinition
             {
                 id = id, title = title, description = description, category = ornament ? BuildingCategory.Decorations : BuildingCategory.Research,
                 footprint = size, requiredCastle = castle, copies = ornament ? CopyRule.Land : CopyRule.Unique,
-                construction = construction, models = models, heroPreviews = heroes, grassHeight = GrassHeight,
+                construction = construction, models = models, heroPreviews = heroes, grassHeight = grassHeight,
                 appearanceStarts = ornament ? new[] { 1 } : new[] { 1, 5 },
                 upgrades = ornament ? Array.Empty<Work>() : Enumerable.Range(1, 8).Select(level =>
                     new Work(8 + level * 3, 5 + level * 2, ResearchUpgrades[level - 1])).ToArray()
@@ -73,10 +79,10 @@ public static class PhaseOneContent
         }
     }
 
-    static GameObject Author(string name, Vector2Int size, int tier, Action<Model, int> make, bool refreshPreview)
+    static GameObject AuthorOrnament(string name, Vector2Int size, Action<Model> make, bool refreshPreview)
     {
-        string folder = $"Assets/Art/Buildings/{name}/Tier{tier:00}";
-        string assetName = $"KU_{name}_T{tier}";
+        string folder = $"Assets/Art/Buildings/{name}/Tier01";
+        string assetName = $"KU_{name}_T1";
         string unity = folder + "/Unity", previews = folder + "/Previews";
         Directory.CreateDirectory(unity);
         Directory.CreateDirectory(previews);
@@ -91,7 +97,7 @@ public static class PhaseOneContent
             {
                 var model = new Model(root.transform);
                 model.Box("Grass", 0, -.025f, 0, size.x, .12f, size.y, Grass);
-                make(model, tier);
+                make(model);
                 model.Bake($"{unity}/{assetName}_Mesh.asset");
                 var bounds = root.GetComponent<MeshFilter>().sharedMesh.bounds;
                 var hit = root.AddComponent<BoxCollider>();
@@ -189,78 +195,9 @@ public static class PhaseOneContent
             root.gameObject.AddComponent<MeshRenderer>().sharedMaterials = groups.Select(group => group.Key).ToArray();
         }
 
-        public void Roof(float x, float y, float z, float width, float depth, Color color)
-        {
-            float slant = width * .60f;
-            for (int side = -1; side <= 1; side += 2)
-            {
-                Box("Roof slope", x + side * width * .25f, y, z, slant, .21f, depth, color, -side * 31);
-                for (int course = 0; course < 4; course++)
-                {
-                    float offset = (course - 1.5f) * width * .12f;
-                    Box("Roof course", x + side * (width * .25f + offset), y + .10f - offset * .60f, z,
-                        .065f, .12f, depth + .03f, Color.Lerp(color, Limestone, .11f), -side * 31);
-                }
-            }
-            Box("Roof ridge", x, y + width * .15f, z, .19f, .22f, depth + .10f, Timber);
-        }
     }
 
-    static void Academy(Model m, int tier)
-    {
-        bool grand = tier == 2;
-        float wall = grand ? 3.6f : 2.65f;
-        m.Box("Stone court", 0, .08f, .05f, 8.1f, .12f, 6.5f, Stone);
-        m.Box("Hall footing", -.65f, .30f, -.35f, 5.8f, .36f, 3.85f, Limestone);
-        m.Box("Scholar hall", -.65f, wall * .5f + .2f, -.4f, 5.45f, wall, 3.55f, Plaster);
-        m.Box("Upper cornice", -.65f, wall + .21f, -.4f, 5.65f, .22f, 3.66f, Timber);
-        m.Roof(-.65f, wall + .95f, -.4f, 5.8f, 3.95f, Blue);
-        m.Box("Front door", -.65f, 1.00f, 1.40f, 1.03f, 1.50f, .115f, Timber);
-        for (int i = -1; i <= 1; i++)
-        {
-            float x = -.65f + i * 1.64f;
-            m.Box("Window frame", x, wall - .67f, 1.41f, .68f, .82f, .13f, Limestone);
-            m.Box("Glazed opening", x, wall - .66f, 1.49f, .47f, .60f, .045f, Blue);
-            m.Box("Mullion", x, wall - .66f, 1.52f, .055f, .60f, .04f, Gold);
-        }
-        for (int i = 0; i < 4; i++) m.Box("Arcade column", -3.1f + i * 1.62f, 1.03f, 2.1f, .21f, 1.8f, .23f, Limestone);
-        m.Box("Portico cap", -.65f, 1.97f, 2.02f, 5.32f, .23f, 1.0f, Blue);
-        m.Box("Entry steps", -.65f, .16f, 2.62f, 1.8f, .20f, .58f, Limestone);
-        float tower = grand ? 4.6f : 2.2f;
-        m.Box("Archive tower", 2.9f, tower * .5f + .15f, -.85f, 1.75f, tower, 2.22f, grand ? Limestone : Plaster);
-        m.Roof(2.9f, tower + .51f, -.85f, 2.04f, 2.48f, Blue);
-        m.Box("Archive window", 2.9f, tower - .40f, .29f, .45f, .76f, .06f, Timber);
-        m.Round("Court tree", 3.25f, .45f, 2.55f, .22f, .75f, Timber);
-        m.Round("Court leaves", 3.25f, 1.17f, 2.55f, 1.30f, 1.4f, Leaves, true);
-    }
-
-    static void Camp(Model m, int tier)
-    {
-        bool grand = tier == 2;
-        m.Box("Drill ground", 0, .07f, 0, 8.3f, .11f, 6.6f, new Color(.58f, .45f, .27f));
-        float y = grand ? 2.6f : 1.75f;
-        m.Box("Command lodge", -1.8f, y * .5f + .18f, -1.48f, 4f, y, 2.6f, grand ? Stone : Plaster);
-        m.Roof(-1.8f, y + .78f, -1.48f, 4.28f, 2.94f, Red);
-        m.Box("Lodge door", -1.8f, .86f, -.15f, .72f, 1.4f, .10f, Timber);
-        foreach (float x in new[] { -3.50f, -2.37f, -1.23f, -.10f })
-            m.Box("Lodge framing", x, y * .5f + .17f, -.154f, .14f, y, .12f, Timber);
-        m.Box("Practice awning", 2.1f, 1.49f, -1.42f, 2.85f, .19f, 2.58f, Plaster);
-        m.Roof(2.1f, 1.83f, -1.42f, 2.95f, 2.65f, grand ? Red : Gold);
-        foreach (float x in new[] { .82f, 3.38f })
-            m.Box("Awning support", x, .80f, -.15f, .17f, 1.51f, .17f, Timber);
-        for (int i = 0; i < 3; i++)
-        {
-            float x = -.50f + i * 1.34f;
-            m.Box("Practice target stand", x, .54f, 2.25f, .15f, .93f, .16f, Timber);
-            m.Box("Practice target", x, 1.03f, 2.29f, .60f, .61f, .18f, Limestone, 10);
-            m.Box("Bullseye", x, 1.03f, 2.39f, .21f, .21f, .025f, Red, 10);
-        }
-        for (int i = 0; i < 7; i++) m.Box("Yard boundary", -3.9f + i * .41f, .33f, 3.1f, .14f, .50f, .15f, Timber);
-        m.Box("Yard rail", -2.65f, .43f, 3.1f, 2.65f, .10f, .12f, Timber);
-        Banner(m, 3.45f, 1.8f, 1.1f);
-    }
-
-    static void Garden(Model m, int tier)
+    static void Garden(Model m)
     {
         m.Box("Courtyard border", 0, .085f, 0, 1.72f, .10f, 1.67f, Limestone);
         m.Box("Soil", 0, .15f, 0, 1.54f, .09f, 1.48f, Timber);
@@ -274,7 +211,7 @@ public static class PhaseOneContent
         }
     }
 
-    static void Statue(Model m, int tier)
+    static void Statue(Model m)
     {
         m.Box("Plinth", 0, .17f, 0, 1.45f, .26f, 1.28f, Stone);
         m.Box("Pedestal", 0, .45f, 0, .86f, .48f, .75f, Limestone);
@@ -285,7 +222,7 @@ public static class PhaseOneContent
         m.Box("Stone ledger", .21f, 1.45f, .27f, .40f, .31f, .15f, Stone, 18);
     }
 
-    static void Fountain(Model m, int tier)
+    static void Fountain(Model m)
     {
         m.Round("Paved foundation", 0, .12f, 0, 2.74f, .19f, Stone);
         m.Round("Basin rim", 0, .30f, 0, 2.36f, .30f, Limestone);
@@ -301,7 +238,7 @@ public static class PhaseOneContent
         }
     }
 
-    static void Flag(Model m, int tier) => Banner(m, -.28f, 2.0f, .1f);
+    static void Flag(Model m) => Banner(m, -.28f, 2.0f, .1f);
 
     static void Banner(Model m, float x, float height, float z)
     {

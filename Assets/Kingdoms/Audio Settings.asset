@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e348f5a09b4cc54a99ab73c2fcac5b0, type: 3}
   m_Name: Audio Settings
   m_EditorClassIdentifier: Kingdoms.Runtime::Kingdoms.KingdomAudioSettings
-  menuClick: 0.18
-  buildingPlacement: 0.37
-  constructionComplete: 0.31
-  levelUpAndUnlock: 0.37
-  valleyWind: 0.21
+  menuClick: 0.2
+  buildingPlacement: 0.3
+  constructionComplete: 0.3
+  levelUpAndUnlock: 0.4
+  valleyWind: 0.5

@@ -150,7 +150,7 @@ namespace Kingdoms
                 BuildingCategory.Economy => (new Color(.54f, .47f, .77f), catalog.economyEmblem),
                 BuildingCategory.Engineering => (new Color(.44f, .65f, .54f), catalog.engineeringEmblem),
                 BuildingCategory.Research => (new Color(.76f, .58f, .73f), catalog.researchEmblem),
-                BuildingCategory.Decorations => (new Color(.47f, .70f, .34f), NavigationIcons.Pennant),
+                BuildingCategory.Decorations => (new Color(.47f, .70f, .34f), catalog.DecorationsIcon),
                 BuildingCategory.Defense => (new Color(.69f, .70f, .65f), catalog.defensesEmblem),
                 _ => (new Color(.34f, .65f, .75f), catalog.civicEmblem)
             };

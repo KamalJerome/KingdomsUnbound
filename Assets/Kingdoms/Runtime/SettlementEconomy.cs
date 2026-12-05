@@ -56,9 +56,9 @@ namespace Kingdoms
                 ? "Waiting for input above reserve" : null;
         }
 
-        public bool Advance(double now) => Advance(now, out _);
+        public bool Advance(double now) => Advance(now, out _, null);
 
-        internal bool Advance(double now, out bool workFinished)
+        internal bool Advance(double now, out bool workFinished, List<PlacedBuilding> completedBuildings)
         {
             workFinished = false;
             if (double.IsNaN(now) || double.IsInfinity(now) || now <= SimulatedAt) return false;
@@ -108,6 +108,7 @@ namespace Kingdoms
                     building.ReadyAt = 0;
                     building.TimedDuration = 0;
                     RecordBuildingCompletion(building, building.Level);
+                    completedBuildings?.Add(building);
                     workCompleted = true;
                 }
                 for (int i = defenseJobs.Count - 1; i >= 0; i--)

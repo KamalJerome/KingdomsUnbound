@@ -13,7 +13,7 @@ namespace Kingdoms
         const int ConstructionWidth = 200, SlotHeight = 65, SlotStride = 70;
         readonly List<ConstructionSlot> constructionSlots = new();
         RectTransform constructionPanel, constructionViewport, constructionContent, workMarkers;
-        TextMeshProUGUI playerLevelText, slotCount;
+        TextMeshProUGUI slotCount;
         ScrollRect constructionScroll;
         Scrollbar constructionScrollbar;
 

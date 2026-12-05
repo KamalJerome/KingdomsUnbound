@@ -25,14 +25,14 @@ namespace Kingdoms
             var catalog = game.Catalog;
             var actions = new (string name, Texture2D icon, Action click)[]
             {
-                ("World", NavigationIcons.World, game.OpenWorld),
+                ("World", catalog.worldEmblem, game.OpenWorld),
                 ("Kingdom", catalog.crownEmblem, () => GameScenes.Open(GameScenes.Kingdom)),
                 ("Build", catalog.resourcesEmblem, ToggleCatalog),
                 ("Army", catalog.militaryEmblem, () => ToggleAuxiliary("Army")),
                 ("Defenses", catalog.shieldEmblem, () => ToggleAuxiliary("Defenses")),
                 ("Research", catalog.researchEmblem, () => ToggleAuxiliary("Research")),
-                ("Focus", NavigationIcons.Eye, game.FocusSelection),
-                ("Grid", NavigationIcons.Grid, game.ToggleGrid)
+                ("Focus", catalog.focusEmblem, game.FocusSelection),
+                ("Grid", catalog.gridEmblem, game.ToggleGrid)
             };
             var questShortcut = Panel(root, "Quest Journal Shortcut", BottomRight,
                 new(-right, aboveToolbar + tooltipHeight + gap), new(questWidth, questHeight));

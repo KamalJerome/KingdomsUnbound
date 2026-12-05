@@ -156,13 +156,18 @@ namespace Kingdoms
         public Materials startingMaterials = new(720, 580);
         public KingdomAudioSettings audioSettings;
         public Texture2D woodIcon, stoneIcon, wheatIcon, ironOreIcon, foodIcon, ironIcon;
+        public Texture2D coinIcon;
         public Texture2D resourcesEmblem, militaryEmblem, civicEmblem, engineeringEmblem, researchEmblem, defensesEmblem, economyEmblem;
-        public Texture2D crownEmblem, shieldEmblem;
-        public Shader layoutShader;
+        public Texture2D crownEmblem, shieldEmblem, decorationsEmblem;
+        public Texture2D worldEmblem, focusEmblem, gridEmblem, infoEmblem, previousEmblem, nextEmblem, profileEmblem;
+        public Texture2D checkboxEmblem, checkmarkEmblem, actionRingEmblem;
+        public Shader layoutShader, constructionFlourishShader;
         public TMPro.TMP_SpriteAsset resourceSprites;
         public BuildingDefinition[] buildings;
         public ConstructionModel[] constructionModels = Array.Empty<ConstructionModel>();
         public GameObject[] moatModules = Array.Empty<GameObject>();
+
+        internal Texture2D DecorationsIcon => decorationsEmblem ? decorationsEmblem : NavigationIcons.Pennant;
 
         public ConstructionModel ConstructionArt(Vector2Int footprint) =>
             Array.Find(constructionModels, asset => asset.footprint == footprint);

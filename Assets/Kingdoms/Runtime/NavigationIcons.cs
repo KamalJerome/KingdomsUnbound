@@ -5,8 +5,11 @@ namespace Kingdoms
 {
     static class NavigationIcons
     {
-        static Texture2D world, eye, grid, plate, pennant;
+        static Texture2D world, eye, grid, plate, pennant, move;
         public static Texture2D Plate => plate ? plate : plate = Draw("Icon Backing", point => point.sqrMagnitude < .79f);
+        public static Texture2D Move => move ? move : move = Draw("Move Arrow", point =>
+            (point.y >= .03f && point.y <= .76f && Mathf.Abs(point.x) < (.76f - point.y) * .83f) ||
+            (point.y > -.69f && point.y < .25f && Mathf.Abs(point.x) < .22f));
         public static Texture2D World => world ? world : world = Draw("World", point =>
             Ring(point.magnitude, .75f) || Ring(new Vector2(point.x * 2.15f, point.y).magnitude, .75f) ||
             point.magnitude < .76f && Mathf.Abs(point.y) < .055f);

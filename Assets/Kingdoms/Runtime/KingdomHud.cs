@@ -25,14 +25,18 @@ namespace Kingdoms
         const int CenteredMenuContentWidth = CenteredMenuWidth - 2 * CenteredMenuPadding, CenteredMenuColumnGap = 12;
         const int CardWidth = 144, CardHeight = 238, CardGap = 8, DeckPadding = 10;
         const int CardResourceIconSize = 26;
+        const int ResourceBarTop = 56, ResourceBarHeight = 50;
         const int TabWidth = 54, TabHeight = 48, TabGap = 5;
         const int InspectorWidth = 316, InspectorActionsTop = 155, InspectorActionHeight = 39;
         const int InspectorCostTop = InspectorActionsTop + InspectorActionHeight + 2;
         const int InspectorCostHeight = 26, InspectorHintHeight = 38;
         const int UpgradePreviewHeight = 126;
         const int BuildingInfoWidth = 322, InfoHeroWidth = 298, InfoHeroHeight = 196;
-        static readonly Regex ResourceNames = new(@"\b(?:Iron Ore|Wood|Stone|Wheat|Iron|Food)\b",
+        const string ResourceNamePattern = "Iron Ore|Wood|Stone|Wheat|Iron|Food";
+        static readonly Regex ResourceNames = new($@"\b(?:{ResourceNamePattern})\b",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        static readonly Regex DescriptionResources = new($@"\[({ResourceNamePattern})\]", RegexOptions.CultureInvariant);
+        static readonly Regex ShortageResources = new($@"(?<= more )(?:{ResourceNamePattern})\b", RegexOptions.CultureInvariant);
         readonly List<RaycastResult> hits = new();
 
         KingdomGame game;
@@ -73,7 +77,7 @@ namespace Kingdoms
             ("Research", catalog => catalog.researchEmblem, new[] { BuildingCategory.Research }),
             ("Defenses", catalog => catalog.defensesEmblem, new[] { BuildingCategory.Defense }),
             ("Economy", catalog => catalog.economyEmblem, new[] { BuildingCategory.Economy }),
-            ("Decorations", _ => NavigationIcons.Pennant, new[] { BuildingCategory.Decorations })
+            ("Decorations", catalog => catalog.DecorationsIcon, new[] { BuildingCategory.Decorations })
         };
 
         public void Configure(Canvas target, GraphicRaycaster graphics, TMP_FontAsset heading, TMP_FontAsset body)
@@ -91,14 +95,7 @@ namespace Kingdoms
             if (!sound && Application.isPlaying) sound = gameObject.AddComponent<KingdomAudio>();
             if (sound) sound.StartAmbience(game.Catalog.audioSettings);
             var root = (RectTransform)canvas.transform;
-            var identity = Panel(root, "Kingdom", TopLeft, new(24, -22), new(322, 74));
-            Fill(Rect(identity, "Title Ribbon", TopLeft, new(2, -2), new(318, 37)), Wine, false);
-            string displayName = string.IsNullOrWhiteSpace(username) ? "Player" : username.Trim();
-            var name = Label(identity, displayName, 22, 16, 3, 295, 34, Cream, true, true);
-            name.gameObject.name = "Username";
-            name.richText = false;
-            name.overflowMode = TextOverflowModes.Ellipsis;
-            playerLevelText = Label(identity, "", 18, 16, 42, 284, 24, Muted, false, true);
+            var identity = BuildPlayerBanner(root);
             BuildResources(root);
             BuildConstructionPanel(root);
 
@@ -145,6 +142,7 @@ namespace Kingdoms
             BuildProductionPanel();
 
             BuildBuildingInfoPanel(root);
+            BuildSelectionRing(root);
 
             previewBar = Panel(root, "Placement Controls", Bottom, new(0, 123), new(454, 84));
             previewTitle = Label(previewBar, "", 19, 12, 5, 252, 47, Cream, true);
@@ -168,7 +166,8 @@ namespace Kingdoms
             resetPrompt.anchorMax = Vector2.one;
             resetPrompt.offsetMin = resetPrompt.offsetMax = Vector2.zero;
             Fill(resetPrompt, new Color(0, 0, 0, .22f), true);
-            var dialog = Panel(resetPrompt, "Reset Save Dialog", TopLeft, new(24, -181), new(322, 171));
+            var dialog = Panel(resetPrompt, "Reset Save Dialog", TopLeft,
+                new(24, -(PlayerBannerTop + ResetButtonTop + ResetButtonHeight + 3)), new(PlayerBannerWidth, 171));
             Ribbon(dialog, "Reset local save?", 322);
             var message = Label(dialog, "", 17, 16, 53, 290, 58, Cream);
             Button(dialog, "Cancel", 16, 121, 108, 35, () => resetPrompt.gameObject.SetActive(false));
@@ -178,7 +177,7 @@ namespace Kingdoms
                 else message.text = "The save could not be reset. Try again or cancel.";
             }, true);
             resetPrompt.gameObject.SetActive(false);
-            Button(identity, "Dev · Reset local save", 0, 122, 204, 34, () =>
+            Button(identity, "Dev · Reset local save", 0, ResetButtonTop, 204, ResetButtonHeight, () =>
             {
                 message.text = "Replace this local kingdom with the starter setup?";
                 resetPrompt.gameObject.SetActive(true);
@@ -299,16 +298,16 @@ namespace Kingdoms
         public void RefreshStatus()
         {
             if (!placementStatus || game == null || !game.IsPreviewing) return;
-            placementStatus.text = WithResourceIcons(game.Status);
+            placementStatus.text = FormatStatus(game.Status);
             placementStatus.color = game.StatusError ? Red : Cream;
         }
 
         void BuildResources(RectTransform root)
         {
-            const int cellWidth = 110, resourcesTop = 56, resourcesHeight = 50;
+            const int cellWidth = 110;
             int width = cellWidth * ResourcesList.All.Count;
             BuildPublicOrderMeter(root);
-            var resources = Panel(root, "Resources", TopCenter, new(0, -resourcesTop), new(width, resourcesHeight));
+            var resources = Panel(root, "Resources", TopCenter, new(0, -ResourceBarTop), new(width, ResourceBarHeight));
             foreach (var resource in ResourcesList.All)
             {
                 int x = cellWidth * (int)resource;
@@ -321,7 +320,7 @@ namespace Kingdoms
                 capacity.name = name + " Capacity";
                 stockLabels.Add((total, capacity));
             }
-            var warning = Panel(root, "Save Warning", TopCenter, new(0, -(resourcesTop + resourcesHeight + 7)), new(310, 31));
+            var warning = Panel(root, "Save Warning", TopCenter, new(0, -(ResourceBarTop + ResourceBarHeight + 7)), new(310, 31));
             saveWarning = Label(warning, "Could not save kingdom progress.", 15, 8, 2, 294, 27, Red);
             saveWarning.alignment = TextAlignmentOptions.Center;
             ShowSaveWarning(false);
@@ -343,7 +342,7 @@ namespace Kingdoms
                 labels.capacity.text = capacity;
             }
             if (catalogOpen) RefreshCatalogAvailability();
-            if (catalogOpen && appearanceItem != null) RefreshInfoBuildTime();
+            if (appearanceItem != null) RefreshInfoBuildTime();
             RefreshInspector();
         }
 
@@ -358,7 +357,7 @@ namespace Kingdoms
                     entry.owned.text = game.State.HasMoat ? "1/1 owned" : "0/1 owned";
                     entry.time.text = quote.MoatTiles > 0 ? BuildTimeText(quote.Seconds) : "";
                     entry.price.text = quote.MoatTiles > 0 ? CostText(quote.Cost) : "";
-                    entry.warning.text = quote.Problem == null ? "" : WithResourceIcons(quote.Problem);
+                    entry.warning.text = FormatStatus(quote.Problem);
                     continue;
                 }
                 int owned = game.State.Count(item);
@@ -377,7 +376,7 @@ namespace Kingdoms
                 string reason = game.State.BuildBlock(item);
                 if (reason == null && !game.State.Grid.HasSpace(item.Size(0)) && !game.State.Grid.HasSpace(item.Size(1)))
                     reason = "No space available";
-                entry.warning.text = reason == null ? "" : WithResourceIcons(reason);
+                entry.warning.text = FormatStatus(reason);
                 entry.card.interactable = reason == null;
             }
         }
@@ -449,7 +448,7 @@ namespace Kingdoms
             Fill(Rect(rect, "Hero Background", TopLeft, new(7, -7), new(130, 102)), Card, false);
             var hero = ImageAt(rect, "Tier 1 Hero", 7, 7, 130, 102);
             ShowArt(hero, item.heroPreviews.Length > 0 ? item.heroPreviews[0] : null, 130, 102);
-            var info = Button(rect, "i", 108, 11, 25, 25, () => ShowBuildingInfo(item), true);
+            var info = IconButton(rect, game.Catalog.infoEmblem, 108, 11, 25, 25, 22, () => ShowBuildingInfo(item), true);
             info.name = "Building Info Button";
 
             var name = Label(rect, title, 17, 7, 110, 130, 24, Cream, true, true);
@@ -522,9 +521,9 @@ namespace Kingdoms
             close.name = "Close Building Info";
             Fill(Rect(buildingInfoPanel, "Hero Background", TopLeft, new(12, -54), new(InfoHeroWidth, InfoHeroHeight)), Card, false);
             appearanceArt = ImageAt(buildingInfoPanel, "Tier Hero Preview", 12, 54, InfoHeroWidth, InfoHeroHeight);
-            previousTier = Button(buildingInfoPanel, "‹", 12, 258, 44, 32, () => ChangeAppearance(-1));
+            previousTier = IconButton(buildingInfoPanel, game.Catalog.previousEmblem, 12, 258, 44, 32, 24, () => ChangeAppearance(-1));
             previousTier.name = "Previous Tier";
-            nextTier = Button(buildingInfoPanel, "›", 266, 258, 44, 32, () => ChangeAppearance(1));
+            nextTier = IconButton(buildingInfoPanel, game.Catalog.nextEmblem, 266, 258, 44, 32, 24, () => ChangeAppearance(1));
             nextTier.name = "Next Tier";
             tierCaption = Label(buildingInfoPanel, "", 17, 62, 258, 198, 32, Gold, false, true);
             tierCaption.name = "Tier Caption";
@@ -544,10 +543,10 @@ namespace Kingdoms
             }
         }
 
-        void ShowBuildingInfo(BuildingDefinition definition)
+        void ShowBuildingInfo(BuildingDefinition definition, int tier = 1)
         {
             appearanceItem = definition;
-            appearanceTier = 0;
+            appearanceTier = Mathf.Clamp(tier - 1, 0, Mathf.Max(0, definition.heroPreviews.Length - 1));
             confirming = false;
             RefreshSidePanels();
             RefreshBuildingInfo();
@@ -572,7 +571,7 @@ namespace Kingdoms
             previousTier.gameObject.SetActive(count > 1);
             nextTier.gameObject.SetActive(count > 1);
 
-            infoDescription.text = WithResourceIcons(item.description);
+            infoDescription.text = FormatDescription(item.description);
             RefreshInfoBuildTime();
             infoProduction.text = "No resource production";
             if (item.production.Enabled)
@@ -597,9 +596,11 @@ namespace Kingdoms
             float panelHeight = buildingInfoPanel.sizeDelta.y;
             float canvasHeight = ((RectTransform)canvas.transform).rect.height;
             float topMargin = (canvasHeight - panelHeight) * .5f - 24;
-            float aboveCatalog = catalogPanel.anchoredPosition.y + catalogPanel.rect.height + 10 + (panelHeight - canvasHeight) * .5f;
+            float middle = 55 + (panelHeight - 330) * .5f;
+            if (catalogOpen)
+                middle = Mathf.Max(middle, catalogPanel.anchoredPosition.y + catalogPanel.rect.height + 10 + (panelHeight - canvasHeight) * .5f);
             buildingInfoPanel.anchoredPosition = new Vector2(-24 - ConstructionSidebarSpace,
-                Mathf.Min(Mathf.Max(55 + (panelHeight - 330) * .5f, aboveCatalog), topMargin));
+                Mathf.Min(middle, topMargin));
         }
 
         void RefreshInfoBuildTime()
@@ -633,9 +634,19 @@ namespace Kingdoms
 
         void RefreshSidePanels()
         {
-            bool showingInfo = catalogOpen && appearanceItem != null;
+            bool showingInfo = appearanceItem != null;
             buildingInfoPanel.gameObject.SetActive(showingInfo);
             inspector.gameObject.SetActive(!showingInfo && auxiliaryMenu == null && game.Selected != null && !game.IsPreviewing);
+        }
+
+        Button IconButton(Transform parent, Texture2D emblem, int x, int y, int width, int height, int size,
+            Action click, bool primary = false)
+        {
+            var button = Button(parent, null, x, y, width, height, click, primary);
+            var icon = ImageAt(button.transform, "Button Icon", (width - size) / 2, (height - size) / 2, size, size);
+            ShowArt(icon, emblem, size, size);
+            icon.color = Cream;
+            return button;
         }
 
         static RawImage ImageAt(Transform parent, string name, int x, int y, int width, int height)
@@ -730,7 +741,7 @@ namespace Kingdoms
             var production = item.Definition.production;
             string status = game.State.ProductionBlock(item) ??
                 $"Next batch in {Math.Max(0, Math.Ceiling((production.cycleSeconds - item.ProductionProgress) / game.State.ProductionSpeed)):0}s";
-            productionText.text = WithResourceIcons($"{ProductionRate(production, item.Level, item.Level)}\n{status}");
+            productionText.text = $"{WithResourceIcons(ProductionRate(production, item.Level, item.Level))}\n{status}";
         }
 
         static string ProductionRate(Production production, int firstLevel, int lastLevel)
@@ -762,6 +773,7 @@ namespace Kingdoms
             selectedTitle.text = definition.title;
             moveButton.interactable = !confirming && (definition.id == "gate"
                 ? game.State.ExpansionBlock() == null : game.State.MoveBlock(item) == null);
+            RefreshSelectionRing(item);
             var action = upgradeButton.GetComponentInChildren<TextMeshProUGUI>();
             upgradeButton.interactable = problem == null;
             action.text = confirming ? "Confirm upgrade" : problem == "Max level." ? "Max level" : "Upgrade";
@@ -769,7 +781,7 @@ namespace Kingdoms
             bool canShowCost = !perimeter && item.PendingLevel == 0 && item.Level < definition.MaxLevel;
             upgradeCost.text = canShowCost ? CostText(definition.upgrades[item.Level - 1].cost) : "";
             string hint = canShowCost ? problem ?? (confirming ? "Esc to go back" : null) : null;
-            actionHint.text = hint == null ? "" : WithResourceIcons(hint);
+            actionHint.text = FormatStatus(hint);
             int summaryHeight = (canShowCost ? InspectorCostTop + InspectorCostHeight : InspectorCostTop) + 8;
             if (hint != null) summaryHeight += InspectorHintHeight;
             bool showPreview = confirming && canShowCost && definition.heroPreviews.Length > 0;
@@ -787,14 +799,14 @@ namespace Kingdoms
             if (item.PendingLevel != 0)
             {
                 int seconds = Mathf.Max(0, Mathf.CeilToInt((float)(item.ReadyAt - game.Now)));
-                details.text = $"<color=#DCC094>{(item.PendingLevel == 1 ? "Under construction" : $"Upgrading to level {item.PendingLevel}")}  ·  {seconds}s</color>\n{WithResourceIcons(definition.description)}";
+                details.text = $"<color=#DCC094>{(item.PendingLevel == 1 ? "Under construction" : $"Upgrading to level {item.PendingLevel}")}  ·  {seconds}s</color>\n{FormatDescription(definition.description)}";
                 return;
             }
             if (game.State.DefenseJobFor(item) is DefenseJob defense)
             {
                 int seconds = Mathf.Max(0, Mathf.CeilToInt((float)(defense.ReadyAt - game.Now)));
                 string work = defense.Kind == DefenseWork.Expansion ? "Under construction" : $"Upgrading to level {defense.Level}";
-                details.text = $"<color=#DCC094>{work}  ·  {seconds}s</color>\n{definition.description}";
+                details.text = $"<color=#DCC094>{work}  ·  {seconds}s</color>\n{FormatDescription(definition.description)}";
                 return;
             }
 
@@ -811,11 +823,23 @@ namespace Kingdoms
 
             string storage = definition.storagePerResource > 0
                 ? $"\nStorage  +{definition.StorageAt(item.Level):N0} per resource" : "";
-            details.text = $"<color=#DCC094>Level {item.Level}</color>\n{WithResourceIcons(definition.description)}{storage}";
+            details.text = $"<color=#DCC094>Level {item.Level}</color>\n{FormatDescription(definition.description)}{storage}";
         }
 
+        // Authored descriptions mark actual resources, for example [Stone].
+        string FormatDescription(string text) => DescriptionResources.Replace(text ?? "", match =>
+            FormatResource(match.Groups[1].Value));
+
+        // Material shortages use "Need N more Resource"; other status text may contain building names.
+        string FormatStatus(string text) => string.IsNullOrEmpty(text) || !text.StartsWith("Need ", StringComparison.Ordinal)
+            ? text ?? "" : ShortageResources.Replace(text, match => FormatResource(match.Value));
+
+        string FormatResource(string name) => game.Catalog.resourceSprites
+            ? SpriteTag(name.ToLowerInvariant().Replace(' ', '_'))
+            : name;
+
         string WithResourceIcons(string text) => game.Catalog.resourceSprites
-            ? ResourceNames.Replace(text, match => SpriteTag(match.Value.ToLowerInvariant().Replace(' ', '_')))
+            ? ResourceNames.Replace(text, match => FormatResource(match.Value))
             : text;
 
         string CostText(Materials cost) => WithResourceIcons(cost.ToString());

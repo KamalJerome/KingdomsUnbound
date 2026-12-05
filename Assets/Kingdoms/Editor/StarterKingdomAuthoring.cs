@@ -147,17 +147,17 @@ public static class StarterKingdomAuthoring
                 CopyRule.Unique, 1, 1, 0, 0, Art("Castle", "Castle", 3)),
             Item("house", "House", "A home for the settlement's villagers.", BuildingCategory.Civic, 3, 3, CopyRule.Housing, 1, 1, 18, 8,
                 Art("House", "House", 3)),
-            Item("lumberyard", "Lumberyard", "Timber yard for gathering Wood.", production, 6, 6, producer, 1, 1, 32, 16,
+            Item("lumberyard", "Lumberyard", "Timber yard for gathering [Wood].", production, 6, 6, producer, 1, 1, 32, 16,
                 Art("Lumberyard", "Lumberyard", 3)),
-            Item("quarry", "Stone Quarry", "Worksite for extracting Stone.", production, 6, 6, producer, 1, 1, 28, 20,
+            Item("quarry", "Stone Quarry", "Worksite for extracting [Stone].", production, 6, 6, producer, 1, 1, 28, 20,
                 Art("StoneQuarry", "StoneQuarry", 3)),
-            Item("farm", "Wheat Farm", "Fields and farmstead for growing Wheat.", production, 6, 6, producer, 1, 1, 34, 14,
+            Item("farm", "Wheat Farm", "Fields and farmstead for growing [Wheat].", production, 6, 6, producer, 1, 1, 34, 14,
                 Art("WheatFarm", "WheatFarm", 3)),
-            Item("mine", "Iron Mine", "Mine for extracting Iron Ore.", production, 6, 6, producer, 1, 1, 36, 28,
+            Item("mine", "Iron Mine", "Mine for extracting [Iron Ore].", production, 6, 6, producer, 1, 1, 36, 28,
                 Art("IronMine", "IronMine", 3)),
-            Item("bakery", "Bakery", "Hearth and ovens for processing Wheat into Food.", processing, 6, 6, CopyRule.Processing, 1, 1, 32, 22,
+            Item("bakery", "Bakery", "Hearth and ovens for processing [Wheat] into [Food].", processing, 6, 6, CopyRule.Processing, 1, 1, 32, 22,
                 Art("Bakery", "Bakery", 3)),
-            Item("foundry", "Foundry", "Furnaces for processing Iron Ore into Iron.", processing, 6, 6, CopyRule.Processing, 1, 1, 38, 34,
+            Item("foundry", "Foundry", "Furnaces for processing [Iron Ore] into [Iron].", processing, 6, 6, CopyRule.Processing, 1, 1, 38, 34,
                 Art("Foundry", "Foundry", 3)),
             Item("storehouse", "Storehouse", "Adds capacity for every kingdom resource.", BuildingCategory.Economy, 5, 7,
                 CopyRule.Storehouse, 1, 2, 30, 25, StorehouseModels()),
@@ -500,7 +500,7 @@ public static class StarterKingdomAuthoring
         TierPrefab("Storehouse", 3, BuildStorehouseT3Prefab.CreatePrefab)
     };
 
-    static GameObject TierPrefab(string name, int tier, Action build)
+    internal static GameObject TierPrefab(string name, int tier, Action build)
     {
         string path = $"Assets/Art/Buildings/{name}/Tier{tier:00}/Unity/KU_{name}_T{tier}.prefab";
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);

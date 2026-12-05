@@ -111,7 +111,7 @@ namespace Kingdoms
                 defensePrimaryText.text = kind == DefenseWork.Walls ? "Expand Walls" : "Move Gate";
                 defensePrimary.interactable = layoutProblem == null;
                 var status = quote.Problem ?? layoutProblem;
-                defenseStatus.text = status == null ? "" : WithResourceIcons(status);
+                defenseStatus.text = FormatStatus(status);
             }
 
             defenseDrawingPanel.gameObject.SetActive(game.EditingDefenses);
@@ -119,7 +119,7 @@ namespace Kingdoms
             bool drawing = game.DrawingWalls;
             var expansion = game.ExpansionQuote;
             drawingTitle.text = drawing ? "Expand Walls" : "Move Gate";
-            drawingStatus.text = WithResourceIcons(game.DefenseMessage);
+            drawingStatus.text = FormatStatus(game.DefenseMessage);
             undoCorner.gameObject.SetActive(drawing);
             undoCorner.interactable = game.CanUndoWallCorner;
             finishOutline.gameObject.SetActive(drawing);

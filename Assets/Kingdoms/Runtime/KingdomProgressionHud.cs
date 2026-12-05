@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,19 +7,60 @@ namespace Kingdoms
 {
     public sealed partial class KingdomHud
     {
+        const int PlayerBannerWidth = 322, PlayerBannerTop = 22, PlayerBannerHeight = 96;
+        const int CoinRowTop = PlayerBannerHeight + 8, CoinRowHeight = 34;
+        const int ResetButtonTop = CoinRowTop + CoinRowHeight + 6, ResetButtonHeight = 34;
         static readonly TaxRate[] TaxRates = { TaxRate.Low, TaxRate.Standard, TaxRate.High, TaxRate.Severe };
         readonly Button[] taxButtons = new Button[TaxRates.Length];
         readonly Button[] marketButtons = new Button[ResourcesList.All.Count];
-        RectTransform ledgerPanel, publicOrderFill;
-        TextMeshProUGUI coinSummary, publicOrderValue, ledgerSummary, marketHint;
+        RectTransform ledgerPanel, publicOrderFill, playerXpFill;
+        TextMeshProUGUI coinSummary, publicOrderValue, ledgerSummary, marketHint, playerLevelText, playerXpText;
         Image publicOrderTint;
         float publicOrderDisplay = -1, publicOrderTarget;
 
+        RectTransform BuildPlayerBanner(RectTransform root)
+        {
+            var banner = Panel(root, "Player Banner", TopLeft, new(24, -PlayerBannerTop), new(PlayerBannerWidth, PlayerBannerHeight));
+            Fill(Rect(banner, "Title Ribbon", TopLeft, new(2, -2), new(PlayerBannerWidth - 4, 37)), Wine, false);
+            Fill(Rect(banner, "Level Background", TopLeft, new(2, -39), new(PlayerBannerWidth - 4, PlayerBannerHeight - 41)), Dark, false);
+            string displayName = string.IsNullOrWhiteSpace(username) ? "Player" : username.Trim();
+            var name = Label(banner, displayName, 22, 16, 3, PlayerBannerWidth - 76, 34, Cream, true, true);
+            name.gameObject.name = "Username";
+            name.richText = false;
+            name.overflowMode = TextOverflowModes.Ellipsis;
+            var playerInfo = Button(banner, null, PlayerBannerWidth - 44, 5, 34, 30, () => ToggleAuxiliary("Player Info"));
+            playerInfo.name = "Player Info";
+            var icon = ImageAt(playerInfo.transform, "Player Info Icon", 4, 2, 26, 26);
+            ShowArt(icon, game.Catalog.profileEmblem, 26, 26);
+            icon.color = Gold;
+
+            playerLevelText = Label(banner, "", 18, 16, 43, 92, 26, Cream, true, true);
+            playerLevelText.gameObject.name = "Player Level";
+            playerXpFill = ProgressBar(banner, 114, 51, PlayerBannerWidth - 130, 11);
+            playerXpFill.parent.name = "XP Progress";
+            playerXpText = Label(banner, "", 15, 16, 71, PlayerBannerWidth - 32, 19, Muted, singleLine: true);
+            playerXpText.gameObject.name = "XP to Next Level";
+            playerXpText.enableAutoSizing = true;
+            playerXpText.fontSizeMin = 11;
+            playerXpText.fontSizeMax = 15;
+            return banner;
+        }
+
+        void RefreshPlayerBanner(Settlement state)
+        {
+            int level = state.PlayerLevel;
+            long xp = state.PlayerXp;
+            long start = Settlement.XpForLevel(level), next = Settlement.XpForLevel(level + 1);
+            playerLevelText.text = $"Level {level}";
+            playerXpText.text = $"{xp:N0} XP · {Math.Max(0L, next - xp):N0} XP more to reach next level";
+            SetProgress(playerXpFill, Mathf.Clamp01((float)(xp - start) / Math.Max(1L, next - start)));
+        }
+
         void BuildProgressionControls(RectTransform identity)
         {
-            var coins = Panel(identity, "Coin Balance", TopLeft, new(0, -82), new(322, 34));
-            Label(coins, "Coins", 16, 12, 1, 50, 32, Gold, true, true);
-            coinSummary = Label(coins, "", 18, 68, 1, 151, 32, Cream, true, true);
+            var coins = Panel(identity, "Coin Balance", TopLeft, new(0, -CoinRowTop), new(PlayerBannerWidth, CoinRowHeight));
+            ShowArt(ImageAt(coins, "Coin Icon", 10, 3, 28, 28), game.Catalog.coinIcon, 28, 28);
+            coinSummary = Label(coins, "", 18, 46, 1, 173, 32, Cream, true, true);
             coinSummary.name = "Coin Total";
             coinSummary.enableAutoSizing = true;
             coinSummary.fontSizeMin = 11;
@@ -55,12 +97,13 @@ namespace Kingdoms
 
         void BuildPublicOrderMeter(RectTransform root)
         {
-            var meter = Panel(root, "Public Order", TopCenter, new(0, -22), new(400, 28));
+            const int width = 400, height = 28, trackWidth = 120, trackHeight = 10;
+            var meter = Panel(root, "Public Order", TopCenter, new(0, -22), new(width, height));
             Label(meter, "Public Order", 16, 10, 0, 110, 28, Cream, true, true);
-            publicOrderFill = ProgressBar(meter, 123, 9, 121, 10);
+            publicOrderFill = ProgressBar(meter, (width - trackWidth) / 2, (height - trackHeight) / 2, trackWidth, trackHeight);
             publicOrderFill.parent.GetComponent<Image>().color = Card;
             publicOrderTint = publicOrderFill.GetComponent<Image>();
-            publicOrderValue = Label(meter, "", 15, 250, 0, 140, 28, Cream, singleLine: true);
+            publicOrderValue = Label(meter, "", 15, 266, 0, 124, height, Cream, singleLine: true);
             publicOrderValue.name = "Public Order Value";
             publicOrderValue.alignment = TextAlignmentOptions.Right;
         }
@@ -83,7 +126,7 @@ namespace Kingdoms
         void RefreshProgressionHud()
         {
             var state = game.State;
-            playerLevelText.text = $"Level {state.PlayerLevel}  ·  {state.PlayerXp:N0} XP";
+            RefreshPlayerBanner(state);
             coinSummary.text = state.Coins.ToString("N0");
             int order = state.PublicOrder;
             var (condition, color) = DescribePublicOrder(order);

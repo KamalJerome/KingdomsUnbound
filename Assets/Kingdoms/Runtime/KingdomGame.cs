@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
@@ -19,6 +20,8 @@ namespace Kingdoms
         [SerializeField] KingdomHud hud;
 
         BuildingViews views;
+        ConstructionFlourish constructionFlourish;
+        readonly List<PlacedBuilding> completedBuildings = new();
         BuildingDefinition preview;
         PlacedBuilding moving;
         public bool LayoutView { get; private set; }
@@ -65,6 +68,7 @@ namespace Kingdoms
 
         void ShowSettlement(Settlement settlement)
         {
+            constructionFlourish?.Clear();
             State = settlement;
             clockOrigin = Time.realtimeSinceStartupAsDouble;
             timelineOrigin = State.SimulatedAt;
@@ -104,6 +108,7 @@ namespace Kingdoms
 
         void OnDestroy()
         {
+            constructionFlourish?.Dispose();
             views?.Dispose();
             defenseDrawing?.Dispose();
         }
@@ -112,10 +117,13 @@ namespace Kingdoms
 
         void LateUpdate()
         {
-            if (State != null) hud.UpdateConstructionProgress(view, !LayoutView && !EditingDefenses && controls.ShowsConstructionMarkers);
+            if (State == null) return;
+            hud.UpdateConstructionProgress(view, !LayoutView && !EditingDefenses && controls.ShowsConstructionMarkers);
+            hud.UpdateSelectionRing(view);
         }
 
         internal bool TryGetWorkMarker(PlacedBuilding building, out Vector3 point) => views.TryGetWorkMarker(building, out point);
+        internal Vector3 BuildingTop(PlacedBuilding building) => views.TopPoint(building);
 
         void Update()
         {
@@ -181,7 +189,7 @@ namespace Kingdoms
             }
         }
 
-        readonly System.Collections.Generic.Dictionary<PlacedBuilding, (int tier, bool working)> shownModels = new();
+        readonly Dictionary<PlacedBuilding, (int tier, bool working)> shownModels = new();
 
         (int tier, bool working) DisplayState(PlacedBuilding building) =>
             (building.Definition.Tier(building.Level), building.PendingLevel != 0 || State.DefenseJobFor(building) != null);
@@ -189,9 +197,16 @@ namespace Kingdoms
         void StepSimulation()
         {
             bool selectedWasBusy = Selected?.PendingLevel > 0;
-            if (!State.Advance(Now, out bool workFinished)) return;
+            completedBuildings.Clear();
+            if (!State.Advance(Now, out bool workFinished, completedBuildings)) return;
             SyncCompleted();
-            if (workFinished && !hud.IsLevelUpOpen) hud.PlayWorkComplete();
+            if (completedBuildings.Count > 0 && catalog.constructionFlourishShader)
+            {
+                constructionFlourish ??= new ConstructionFlourish(transform, catalog.constructionFlourishShader);
+                foreach (var building in completedBuildings)
+                    constructionFlourish.Burst(views.TopPoint(building), building.Size);
+            }
+            if (workFinished && (completedBuildings.Count > 0 || !hud.IsLevelUpOpen)) hud.PlayWorkComplete();
             if (!IsPreviewing && selectedWasBusy && Selected.PendingLevel == 0)
                 SetStatus($"{Selected.Definition.title} reached level {Selected.Level}.");
         }

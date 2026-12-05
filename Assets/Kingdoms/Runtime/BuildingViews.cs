@@ -141,6 +141,20 @@ namespace Kingdoms
 
         public bool TryGetWorkMarker(PlacedBuilding building, out Vector3 point) => workMarkers.TryGetValue(building, out point);
 
+        public Vector3 TopPoint(PlacedBuilding building)
+        {
+            var point = WorldGrid.Center(building.Anchor, building.Size);
+            if (UsesLayout(building)) return point + Vector3.up * .35f;
+            if (models.TryGetValue(building, out var model))
+            {
+                var lod = model.GetComponent<LODGroup>();
+                var renderers = lod ? lod.GetLODs()[0].renderers : model.GetComponentsInChildren<Renderer>();
+                foreach (var renderer in renderers)
+                    if (renderer) point.y = Mathf.Max(point.y, renderer.bounds.max.y);
+            }
+            return point + Vector3.up * .24f;
+        }
+
         void Move(PlacedBuilding building) =>
             Pose(models[building], building.Definition.Model(building.Level), building.Anchor, building.Size, building.Turn,
                 building.Definition.grassHeight);

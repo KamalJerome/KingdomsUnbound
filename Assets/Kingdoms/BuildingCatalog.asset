@@ -26,6 +26,7 @@ MonoBehaviour:
   ironOreIcon: {fileID: 2800000, guid: 155e62dc2c373274fa358f2ec3924d31, type: 3}
   foodIcon: {fileID: 2800000, guid: 797b3d083a7dc544bb0b4ce626f9d67c, type: 3}
   ironIcon: {fileID: 2800000, guid: 75e47884275e1d349b77f471bab7dae1, type: 3}
+  coinIcon: {fileID: 2800000, guid: 2635fd6a414cdb444a8175f8641cf090, type: 3}
   resourcesEmblem: {fileID: 2800000, guid: 9d31b64b369dd9b4a89eb23b36dd7501, type: 3}
   militaryEmblem: {fileID: 2800000, guid: 150530efba2621340b722f9304bf09f9, type: 3}
   civicEmblem: {fileID: 2800000, guid: bc970c3aca2a48a4f90e37064c8f5565, type: 3}
@@ -35,7 +36,19 @@ MonoBehaviour:
   economyEmblem: {fileID: 2800000, guid: 4c9f26bebe4fdf04ca8c5473d3c3342f, type: 3}
   crownEmblem: {fileID: 2800000, guid: df1c6e9afad4fb540baedbff189e2a29, type: 3}
   shieldEmblem: {fileID: 2800000, guid: 2befafc30db4c7846a14a136045f7c74, type: 3}
+  decorationsEmblem: {fileID: 2800000, guid: 9b8cc7290e4b89f4bb552d412e108ec8, type: 3}
+  worldEmblem: {fileID: 2800000, guid: 991d44e78424aec4dbe7ee15d9059c7b, type: 3}
+  focusEmblem: {fileID: 2800000, guid: fb5054ce4b242fb4197d5451de402722, type: 3}
+  gridEmblem: {fileID: 2800000, guid: d9eb467cc37f1a34db989740f2e135cd, type: 3}
+  infoEmblem: {fileID: 2800000, guid: e2086af0b172faa42be7c2d884b4854b, type: 3}
+  previousEmblem: {fileID: 2800000, guid: 5a80020056a70b447b5e66e420cb68e7, type: 3}
+  nextEmblem: {fileID: 2800000, guid: a04d4f3353c509c4b94fb3a77b2ec0d9, type: 3}
+  profileEmblem: {fileID: 2800000, guid: 776afdd615abaf741ab900c3b4156576, type: 3}
+  checkboxEmblem: {fileID: 2800000, guid: 34425f640eb86b9409c8c45effb7bc56, type: 3}
+  checkmarkEmblem: {fileID: 2800000, guid: 4e6bc7e70966dca459d7ae99308e6a43, type: 3}
+  actionRingEmblem: {fileID: 2800000, guid: b42b94a229a7baf4dae423d76d8d8878, type: 3}
   layoutShader: {fileID: 4800000, guid: 9902704545ae42d991d23684ba342e70, type: 3}
+  constructionFlourishShader: {fileID: 4800000, guid: 973362605522cb74c94d35c61b7d2051, type: 3}
   resourceSprites: {fileID: 11400000, guid: 392a43706c6e9c641a469561cf63e19b, type: 2}
   buildings:
   - id: castle
@@ -258,7 +271,7 @@ MonoBehaviour:
     appearanceStarts: 010000000400000007000000i
   - id: lumberyard
     title: Lumberyard
-    description: Timber yard for gathering Wood.
+    description: Timber yard for gathering [Wood].
     category: 2
     footprint: {x: 6, y: 6}
     requiredCastle: 1
@@ -367,7 +380,7 @@ MonoBehaviour:
     appearanceStarts: 010000000400000007000000i
   - id: quarry
     title: Stone Quarry
-    description: Worksite for extracting Stone.
+    description: Worksite for extracting [Stone].
     category: 2
     footprint: {x: 6, y: 6}
     requiredCastle: 1
@@ -476,7 +489,7 @@ MonoBehaviour:
     appearanceStarts: 010000000400000007000000i
   - id: farm
     title: Wheat Farm
-    description: Fields and farmstead for growing Wheat.
+    description: Fields and farmstead for growing [Wheat].
     category: 2
     footprint: {x: 6, y: 6}
     requiredCastle: 1
@@ -585,7 +598,7 @@ MonoBehaviour:
     appearanceStarts: 010000000400000007000000i
   - id: mine
     title: Iron Mine
-    description: Mine for extracting Iron Ore.
+    description: Mine for extracting [Iron Ore].
     category: 2
     footprint: {x: 6, y: 6}
     requiredCastle: 1
@@ -694,7 +707,7 @@ MonoBehaviour:
     appearanceStarts: 010000000400000007000000i
   - id: bakery
     title: Bakery
-    description: Hearth and ovens for processing Wheat into Food.
+    description: Hearth and ovens for processing [Wheat] into [Food].
     category: 3
     footprint: {x: 6, y: 6}
     requiredCastle: 1
@@ -803,7 +816,7 @@ MonoBehaviour:
     appearanceStarts: 010000000400000007000000i
   - id: foundry
     title: Foundry
-    description: Furnaces for processing Iron Ore into Iron.
+    description: Furnaces for processing [Iron Ore] into [Iron].
     category: 3
     footprint: {x: 6, y: 6}
     requiredCastle: 1
@@ -2607,9 +2620,9 @@ MonoBehaviour:
     - {fileID: 7327931264504558783, guid: 5a0def1c560aeb046ab05750a22a1247, type: 3}
     - {fileID: 8710685235272079506, guid: 9e3e6b7356c4c834abd6dc3350d54f1d, type: 3}
     heroPreviews:
-    - {fileID: 2800000, guid: b0b3ff775f3af4b4a8981cf8ce5e00e2, type: 3}
-    - {fileID: 2800000, guid: 4ea1fa2dfe2416646846d2f1fad1b137, type: 3}
-    grassHeight: 0.035
+    - {fileID: 2800000, guid: feb8653decc3bfd47b83819d33759bf4, type: 3}
+    - {fileID: 2800000, guid: ffc86545d7e7812408d29cb12c76c896, type: 3}
+    grassHeight: 0.001
     appearanceStarts: 0100000005000000i
   - id: military_camp
     title: Military Camp
@@ -2714,9 +2727,9 @@ MonoBehaviour:
     - {fileID: 3740959456288026876, guid: d07068651ab0b4f428f4cee9ab998767, type: 3}
     - {fileID: 7365840468341233412, guid: 1190a07c0116d9341a6c63ca3100a217, type: 3}
     heroPreviews:
-    - {fileID: 2800000, guid: e51f8d2d84e5edd41b5f4b9d12eae800, type: 3}
-    - {fileID: 2800000, guid: 0f7b320273d21ce438d916d6a838784a, type: 3}
-    grassHeight: 0.035
+    - {fileID: 2800000, guid: 7eece7967b6f5c4468ce0c20ea3b632c, type: 3}
+    - {fileID: 2800000, guid: 30fe5bdda48e48345901e73303989e40, type: 3}
+    grassHeight: 0.001
     appearanceStarts: 0100000005000000i
   - id: garden
     title: Garden

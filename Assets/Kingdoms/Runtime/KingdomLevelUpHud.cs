@@ -50,9 +50,9 @@ namespace Kingdoms
                 detail.alignment = TextAlignmentOptions.Top;
                 unlockCards[i] = (card, title, detail, art);
             }
-            previousUnlockPage = Button(dialog, "‹", 12, 237, 28, 42, () => ShowUnlockPage(unlockPage - 1));
+            previousUnlockPage = IconButton(dialog, game.Catalog.previousEmblem, 12, 237, 28, 42, 24, () => ShowUnlockPage(unlockPage - 1));
             previousUnlockPage.name = "Previous Unlocks";
-            nextUnlockPage = Button(dialog, "›", LevelUpWidth - 40, 237, 28, 42, () => ShowUnlockPage(unlockPage + 1));
+            nextUnlockPage = IconButton(dialog, game.Catalog.nextEmblem, LevelUpWidth - 40, 237, 28, 42, 24, () => ShowUnlockPage(unlockPage + 1));
             nextUnlockPage.name = "Next Unlocks";
             levelUpPages = Label(dialog, "", 15, 0, 360, LevelUpWidth, 25, Muted, singleLine: true);
             levelUpPages.alignment = TextAlignmentOptions.Center;
