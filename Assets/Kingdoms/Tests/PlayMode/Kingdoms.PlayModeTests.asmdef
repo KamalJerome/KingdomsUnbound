@@ -1,0 +1,5 @@
+{
+    "name": "Kingdoms.PlayModeTests",
+    "references": ["Kingdoms.Runtime", "Unity.TextMeshPro", "UnityEngine.UI"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

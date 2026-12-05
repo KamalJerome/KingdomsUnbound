@@ -1,0 +1,2 @@
+{"name":"Kingdoms.Runtime","rootNamespace":"Kingdoms","references":["Unity.InputSystem","Unity.TextMeshPro","UnityEngine.UI"]}
+

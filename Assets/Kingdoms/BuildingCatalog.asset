@@ -1,0 +1,2919 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b600b23b1c457b409cb33fc85742505, type: 3}
+  m_Name: BuildingCatalog
+  m_EditorClassIdentifier: Kingdoms.Runtime::Kingdoms.KingdomCatalog
+  startingMaterials:
+    wood: 720
+    stone: 580
+    wheat: 0
+    ironOre: 0
+    food: 0
+    iron: 0
+  woodIcon: {fileID: 2800000, guid: b748198e2cd356e4bb187022e9aeb292, type: 3}
+  stoneIcon: {fileID: 2800000, guid: cc7f2f45d50d0f44e8781b654c2bfd9c, type: 3}
+  wheatIcon: {fileID: 2800000, guid: 9ed6cc1d20b7e9748b160fff711fa826, type: 3}
+  ironOreIcon: {fileID: 2800000, guid: 155e62dc2c373274fa358f2ec3924d31, type: 3}
+  foodIcon: {fileID: 2800000, guid: 797b3d083a7dc544bb0b4ce626f9d67c, type: 3}
+  ironIcon: {fileID: 2800000, guid: 75e47884275e1d349b77f471bab7dae1, type: 3}
+  resourcesEmblem: {fileID: 2800000, guid: 9d31b64b369dd9b4a89eb23b36dd7501, type: 3}
+  militaryEmblem: {fileID: 2800000, guid: 150530efba2621340b722f9304bf09f9, type: 3}
+  civicEmblem: {fileID: 2800000, guid: bc970c3aca2a48a4f90e37064c8f5565, type: 3}
+  engineeringEmblem: {fileID: 2800000, guid: e4e13effc71c63f418c9db845fa60b27, type: 3}
+  researchEmblem: {fileID: 2800000, guid: 736d1f7ce11d02941a9758c449369a54, type: 3}
+  defensesEmblem: {fileID: 2800000, guid: e982323e61800604cb51ac9174dea980, type: 3}
+  economyEmblem: {fileID: 2800000, guid: 4c9f26bebe4fdf04ca8c5473d3c3342f, type: 3}
+  crownEmblem: {fileID: 2800000, guid: df1c6e9afad4fb540baedbff189e2a29, type: 3}
+  shieldEmblem: {fileID: 2800000, guid: 2befafc30db4c7846a14a136045f7c74, type: 3}
+  layoutShader: {fileID: 4800000, guid: 9902704545ae42d991d23684ba342e70, type: 3}
+  resourceSprites: {fileID: 11400000, guid: 392a43706c6e9c641a469561cf63e19b, type: 2}
+  buildings:
+  - id: castle
+    title: Castle
+    description: Seat of the kingdom. Castle levels expand construction permissions.
+    category: 0
+    footprint: {x: 10, y: 10}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 1
+    fixedCap: 1
+    inCatalog: 0
+    movable: 1
+    construction:
+      cost:
+        wood: 0
+        stone: 0
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0
+    upgrades:
+    - cost:
+        wood: 29
+        stone: 20
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 32
+        stone: 22
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 35
+        stone: 24
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    - cost:
+        wood: 38
+        stone: 26
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 55
+    - cost:
+        wood: 41
+        stone: 28
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 65
+    - cost:
+        wood: 44
+        stone: 30
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 80
+    - cost:
+        wood: 47
+        stone: 32
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 100
+    - cost:
+        wood: 50
+        stone: 34
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 120
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 1000
+    additionalStoragePerLevel: 250
+    models:
+    - {fileID: 8909949287768798000, guid: 8866f0bd70972194897853a3e61dc885, type: 3}
+    - {fileID: 600649811613128136, guid: 4812fe57d7c060449bb5408b70219e28, type: 3}
+    - {fileID: 442925572270686646, guid: 1e6d79d0bae303745be0d4c6a99cf457, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 1b2bfdb23695fb543b2e79a54f12e532, type: 3}
+    - {fileID: 2800000, guid: 505d2552704ba3e48a14bfc0ff9151fa, type: 3}
+    - {fileID: 2800000, guid: fd98fa9e63d3f6b4d884b3b2db500b2f, type: 3}
+    grassHeight: 0.03
+    appearanceStarts: 010000000400000007000000i
+  - id: house
+    title: House
+    description: A home for the settlement's villagers.
+    category: 1
+    footprint: {x: 3, y: 3}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 5
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 18
+        stone: 8
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 4
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 4868389972396860626, guid: 0c59c78df84ace944a7e76a53341b623, type: 3}
+    - {fileID: 5152698620124383299, guid: a2b1a3b21ff605941b78e924fa2ca73b, type: 3}
+    - {fileID: 763882205915339551, guid: f08d0106424283a4a8c4d7d10312f366, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 5725050acc9d43d4fb53c7673c8f98f7, type: 3}
+    - {fileID: 2800000, guid: c220a8cda44867a41891e98fddab2e45, type: 3}
+    - {fileID: 2800000, guid: d8b19309f2015e149bc7b03f5c2ff6ed, type: 3}
+    grassHeight: 0.042
+    appearanceStarts: 010000000400000007000000i
+  - id: lumberyard
+    title: Lumberyard
+    description: Timber yard for gathering Wood.
+    category: 2
+    footprint: {x: 6, y: 6}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 2
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 32
+        stone: 16
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 5
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 0
+      input: 0
+      yield: 2
+      additionalYieldPerLevel: 1
+      inputAmount: 0
+      cycleSeconds: 5
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 6282774028455645320, guid: 9174263275cc86144adc69618a3393f2, type: 3}
+    - {fileID: 6930236175175908763, guid: fa3c0b67523317b479a29d107c0f9869, type: 3}
+    - {fileID: 3010691848173568186, guid: 0e575aaca17cf064aa8f045e65d5df0c, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 149e2b60547d9324783ff2aafb54a80c, type: 3}
+    - {fileID: 2800000, guid: 9f86ecd13aa4c914baffeb013e4abcb8, type: 3}
+    - {fileID: 2800000, guid: 7683c8938129b064ca86709fdffa4e86, type: 3}
+    grassHeight: 0.03
+    appearanceStarts: 010000000400000007000000i
+  - id: quarry
+    title: Stone Quarry
+    description: Worksite for extracting Stone.
+    category: 2
+    footprint: {x: 6, y: 6}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 2
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 28
+        stone: 20
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 5
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 1
+      input: 0
+      yield: 2
+      additionalYieldPerLevel: 1
+      inputAmount: 0
+      cycleSeconds: 6
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 2074278201105757589, guid: c1f33936a43eca74db79973b34a08df4, type: 3}
+    - {fileID: 7115222372552224060, guid: 5dbf49c8e267cd04abba2c6ef1a5a51f, type: 3}
+    - {fileID: 5631291418899676752, guid: ff6e411e20c4cc94885f910a6b2d9377, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 1c41f43ee83a81e438eb080280979337, type: 3}
+    - {fileID: 2800000, guid: 2917198dfec9e934082be4c56175ed97, type: 3}
+    - {fileID: 2800000, guid: 87ae72d1f57881c4f9b94bf7549154ec, type: 3}
+    grassHeight: 0.023
+    appearanceStarts: 010000000400000007000000i
+  - id: farm
+    title: Wheat Farm
+    description: Fields and farmstead for growing Wheat.
+    category: 2
+    footprint: {x: 6, y: 6}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 2
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 34
+        stone: 14
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 7
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 2
+      input: 0
+      yield: 3
+      additionalYieldPerLevel: 1
+      inputAmount: 0
+      cycleSeconds: 8
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 5510149059188093727, guid: da7da0db6f29051489846846226cc902, type: 3}
+    - {fileID: 4781660006896944580, guid: 607b658a968c4ae4bafc3c1e9c8e6e2b, type: 3}
+    - {fileID: 2871742027715112282, guid: 8aabbacf897033c4aa57d5e12635977c, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: f97725ac40564b94fa42b388b2c2d539, type: 3}
+    - {fileID: 2800000, guid: 7a0bc7f1920b5434aaefb2d658e01678, type: 3}
+    - {fileID: 2800000, guid: e55d42d6e0ff79943912e3353787d74b, type: 3}
+    grassHeight: 0.028
+    appearanceStarts: 010000000400000007000000i
+  - id: mine
+    title: Iron Mine
+    description: Mine for extracting Iron Ore.
+    category: 2
+    footprint: {x: 6, y: 6}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 2
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 36
+        stone: 28
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 8
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 3
+      input: 0
+      yield: 3
+      additionalYieldPerLevel: 1
+      inputAmount: 0
+      cycleSeconds: 9
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 658726648433223309, guid: 1f304272f014c3646a6be76ded6609b7, type: 3}
+    - {fileID: 5269878319090928798, guid: 56ddbe844cd74104399a9a482655b37b, type: 3}
+    - {fileID: 5791265801096752694, guid: d28916ef8a272e9499e570e3539f30ff, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: a514e1a27e9214c44a5188d473d241be, type: 3}
+    - {fileID: 2800000, guid: 723ee175984f0694c97091b13fbf6352, type: 3}
+    - {fileID: 2800000, guid: 429d7ed76ba1b3542b6a281d3643fa86, type: 3}
+    grassHeight: 0.023
+    appearanceStarts: 010000000400000007000000i
+  - id: bakery
+    title: Bakery
+    description: Hearth and ovens for processing Wheat into Food.
+    category: 3
+    footprint: {x: 6, y: 6}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 6
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 32
+        stone: 22
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 4
+      input: 2
+      yield: 1
+      additionalYieldPerLevel: 1
+      inputAmount: 3
+      cycleSeconds: 12
+      initialOutputLimit: 80
+      additionalOutputLimitPerLevel: 40
+      initialReserveLimit: 20
+      additionalReserveLimitPerLevel: 10
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 8610408535391370674, guid: 2e4c861fe695af74cbc2ef189034a617, type: 3}
+    - {fileID: 5877776165324133877, guid: 47484d595d754a64a8a14a3f66027b42, type: 3}
+    - {fileID: 2835633874554836120, guid: 5a7008bee2e34bf43bf1f35f53dac7e2, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: d8199868ff206994d97f0a843d9ffc64, type: 3}
+    - {fileID: 2800000, guid: 18d894691849eb04e95886d4cc2aa59b, type: 3}
+    - {fileID: 2800000, guid: 57df0c47fb464aa42af72f17624af05c, type: 3}
+    grassHeight: 0.025
+    appearanceStarts: 010000000400000007000000i
+  - id: foundry
+    title: Foundry
+    description: Furnaces for processing Iron Ore into Iron.
+    category: 3
+    footprint: {x: 6, y: 6}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 6
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 38
+        stone: 34
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 5
+      input: 3
+      yield: 1
+      additionalYieldPerLevel: 1
+      inputAmount: 3
+      cycleSeconds: 15
+      initialOutputLimit: 80
+      additionalOutputLimitPerLevel: 40
+      initialReserveLimit: 20
+      additionalReserveLimitPerLevel: 10
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 4610012538208428821, guid: 5993692e7740d5b4e92e79f315de7947, type: 3}
+    - {fileID: 8283023776497354306, guid: 139dcfc90ed453d459c321c645f6a4fc, type: 3}
+    - {fileID: 8412646156346278027, guid: 1582292b222145341b04b36bdb1ce167, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 14ad4146ba38b0045895ff99a57d0243, type: 3}
+    - {fileID: 2800000, guid: a9a999867a9317e4791093d442bede14, type: 3}
+    - {fileID: 2800000, guid: 0698f75b8b01cdb42b02cae67a5eede2, type: 3}
+    grassHeight: 0.025
+    appearanceStarts: 010000000400000007000000i
+  - id: storehouse
+    title: Storehouse
+    description: Adds capacity for every kingdom resource.
+    category: 5
+    footprint: {x: 5, y: 7}
+    requiredCastle: 2
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 3
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 30
+        stone: 25
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 15
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 2500
+    additionalStoragePerLevel: 625
+    models:
+    - {fileID: 8448098402806685499, guid: 4e2cf13034126454ba1d93326d2db444, type: 3}
+    - {fileID: 5295570792920034264, guid: 37c02e8b207d71749832bd62897d46f5, type: 3}
+    - {fileID: 1388009812763255070, guid: 86ce9647b4f983747b800cb2a1c1c110, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 036e4839a96ae4b4b967f836e24ee21f, type: 3}
+    - {fileID: 2800000, guid: b114a214fd2b06b4ab25354a6bf62ac8, type: 3}
+    - {fileID: 2800000, guid: d8651caa0ff3c074fb00d6c17c6c980f, type: 3}
+    grassHeight: 0.015
+    appearanceStarts: 010000000400000007000000i
+  - id: barracks
+    title: Barracks
+    description: Training grounds for the kingdom's infantry.
+    category: 4
+    footprint: {x: 10, y: 8}
+    requiredCastle: 2
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 0
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 50
+        stone: 35
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 35
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 25
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 35
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 40
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 50
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 60
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 75
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 90
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 3507599685381072934, guid: 64f5fb1b32ce7344cb5335451db8e659, type: 3}
+    - {fileID: 3095870419134805437, guid: ca0804e25a186bd4c99b6e396040b854, type: 3}
+    - {fileID: 792653188902147346, guid: 1392951ecbe7eb541a7c15cb6b75bd10, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: ec4cf2108fd335c429f3c9eca77cc1aa, type: 3}
+    - {fileID: 2800000, guid: 5725ed22cdda4714eb3a21b51aac8eb0, type: 3}
+    - {fileID: 2800000, guid: 57a0272090b0d994ba35509b02fab278, type: 3}
+    grassHeight: 0.05
+    appearanceStarts: 010000000400000007000000i
+  - id: stables
+    title: Stables
+    description: Stalls and paddock for the kingdom's horses.
+    category: 4
+    footprint: {x: 10, y: 8}
+    requiredCastle: 3
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 0
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 54
+        stone: 38
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 40
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 25
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 35
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 40
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 50
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 60
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 75
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 90
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 1939574549901679462, guid: 598b9eff17137ce43917bb50e7ec5ac2, type: 3}
+    - {fileID: 4678625571829174828, guid: 4b2e6b82425ee5241b5e5cd5ee020002, type: 3}
+    - {fileID: 5500016759048562356, guid: 4b51d9e442d8db44ead1c335b4cd4cf6, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 19c57bd9d06975948915a25d4f355019, type: 3}
+    - {fileID: 2800000, guid: 5782444ec0cbc1f42a6985b4aa345773, type: 3}
+    - {fileID: 2800000, guid: ef13b9f9d2869204798c145db522bad3, type: 3}
+    grassHeight: 0.06
+    appearanceStarts: 010000000400000007000000i
+  - id: wall_segment
+    title: Wall
+    description: A wooden section of the outer defenses.
+    category: 6
+    footprint: {x: 2, y: 2}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 4
+    fixedCap: 1
+    inCatalog: 1
+    movable: 0
+    construction:
+      cost:
+        wood: 6
+        stone: 4
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 1
+    upgrades:
+    - cost:
+        wood: 4
+        stone: 2
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 1
+    - cost:
+        wood: 6
+        stone: 4
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 1.25
+    - cost:
+        wood: 8
+        stone: 5
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 1.5
+    - cost:
+        wood: 10
+        stone: 6
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 1.75
+    - cost:
+        wood: 12
+        stone: 8
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 2
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 2.25
+    - cost:
+        wood: 16
+        stone: 10
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 2.5
+    - cost:
+        wood: 18
+        stone: 12
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 2.75
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 6191726670489787692, guid: a281018d5c589fb448770d125ae30dec, type: 3}
+    - {fileID: 4313146920451857985, guid: c1630d389262d844095e84e7f1fb66a3, type: 3}
+    - {fileID: 6787104505080941627, guid: 0b4543485c2351d46923dfc318167ed6, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: acf6bf9c0879d754ba09f623ebfb0ded, type: 3}
+    - {fileID: 2800000, guid: f246ce7437d75e84bb930e78afe8fb08, type: 3}
+    - {fileID: 2800000, guid: d91c39f325007524d81a624f258bf33b, type: 3}
+    grassHeight: 0.025
+    appearanceStarts: 010000000400000007000000i
+  - id: gate
+    title: Gate
+    description: A fortified entrance through the kingdom's walls.
+    category: 6
+    footprint: {x: 6, y: 2}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 4
+    fixedCap: 1
+    inCatalog: 1
+    movable: 0
+    construction:
+      cost:
+        wood: 20
+        stone: 14
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 4
+    upgrades:
+    - cost:
+        wood: 13
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 20
+        stone: 14
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 26
+        stone: 18
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 16
+    - cost:
+        wood: 33
+        stone: 23
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 40
+        stone: 28
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 46
+        stone: 32
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 28
+    - cost:
+        wood: 53
+        stone: 37
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 34
+    - cost:
+        wood: 60
+        stone: 42
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 40
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 6018875930393841501, guid: d8a63186ccad25b4b97d44812f5ee58e, type: 3}
+    - {fileID: 3669020235032801511, guid: 5a072397483d10b4cbfed3fdcbf3b9a3, type: 3}
+    - {fileID: 2190342830825506301, guid: 6df1cd136084b5043bb4f27456ab7891, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 02bc44b747c44ef499da82c7ad34f5f9, type: 3}
+    - {fileID: 2800000, guid: 8dd7d4ae17b781f42a2b525b349deb3b, type: 3}
+    - {fileID: 2800000, guid: 3f2782ba5db15854b81b610714cdc48d, type: 3}
+    grassHeight: 0.025
+    appearanceStarts: 010000000400000007000000i
+  - id: corner_tower
+    title: Tower
+    description: A tower joining two adjacent walls.
+    category: 6
+    footprint: {x: 3, y: 3}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 4
+    fixedCap: 1
+    inCatalog: 1
+    movable: 0
+    construction:
+      cost:
+        wood: 18
+        stone: 12
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 3
+    upgrades:
+    - cost:
+        wood: 12
+        stone: 8
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 3
+    - cost:
+        wood: 18
+        stone: 12
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 4
+    - cost:
+        wood: 24
+        stone: 16
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 5
+    - cost:
+        wood: 30
+        stone: 20
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 6
+    - cost:
+        wood: 36
+        stone: 24
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 7
+    - cost:
+        wood: 42
+        stone: 28
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 8
+    - cost:
+        wood: 48
+        stone: 32
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 9
+    - cost:
+        wood: 54
+        stone: 36
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 7706843389663817218, guid: 094de805ee34a2841bb355c0aa01b77a, type: 3}
+    - {fileID: 3645875380901655355, guid: 515e86524b113fc4292e8b2ca4c5d30e, type: 3}
+    - {fileID: 3414716118071425821, guid: d39fb87322127ed48a8b8cb407605468, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: b540610852f16b249a5802728e7082f0, type: 3}
+    - {fileID: 2800000, guid: 7f1562fd352a1fe4f824261c0d7089d4, type: 3}
+    - {fileID: 2800000, guid: 135f0062e40429546a939e38c1310517, type: 3}
+    grassHeight: 0.025
+    appearanceStarts: 010000000400000007000000i
+  - id: wall_end
+    title: Wall
+    description: A wooden section of the outer defenses.
+    category: 6
+    footprint: {x: 1, y: 2}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 4
+    fixedCap: 1
+    inCatalog: 0
+    movable: 0
+    construction:
+      cost:
+        wood: 3
+        stone: 2
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0.5
+    upgrades:
+    - cost:
+        wood: 2
+        stone: 1
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0.5
+    - cost:
+        wood: 3
+        stone: 2
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0.625
+    - cost:
+        wood: 4
+        stone: 2
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0.75
+    - cost:
+        wood: 5
+        stone: 3
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0.875
+    - cost:
+        wood: 6
+        stone: 4
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 1
+    - cost:
+        wood: 7
+        stone: 4
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 1.125
+    - cost:
+        wood: 8
+        stone: 5
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 1.25
+    - cost:
+        wood: 9
+        stone: 6
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 1.375
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 1197216545431078890, guid: 9323a8031f2a1304fbd5beb5e104a880, type: 3}
+    - {fileID: 4232601128375770361, guid: dcf8d6f6f8b9c24479b57ec6e42cf333, type: 3}
+    - {fileID: 3812494811940475461, guid: 1652c321289eb184e810158bf63bfb11, type: 3}
+    heroPreviews: []
+    grassHeight: 0.025
+    appearanceStarts: 010000000400000007000000i
+  - id: moat
+    title: Moat
+    description: A three-tile trench with a bridge at the Gate.
+    category: 6
+    footprint: {x: 2, y: 3}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 4
+    fixedCap: 1
+    inCatalog: 1
+    movable: 0
+    construction:
+      cost:
+        wood: 1
+        stone: 1
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0.25
+    upgrades: []
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models: []
+    heroPreviews:
+    - {fileID: 2800000, guid: 74b5b8fbe76fd994a9b94474aed1493b, type: 3}
+    grassHeight: 0
+    appearanceStarts: 01000000i
+  - id: workshop
+    title: Workshop
+    description: A workshop for crafting defensive tools.
+    category: 7
+    footprint: {x: 8, y: 8}
+    requiredCastle: 3
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 1
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 48
+        stone: 32
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 25
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 4876407669582803108, guid: 2ad5eb6485847e74286d417e44e3d6c7, type: 3}
+    - {fileID: 7341017416386257159, guid: ff678be16367dc94bb17eb91db3edb7b, type: 3}
+    - {fileID: 3730814590662543429, guid: 0fd36d80d8845514f8233a47cceb21a9, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: e6c3d0efcf11d6741880c92aeb59a866, type: 3}
+    - {fileID: 2800000, guid: 2c16f4782a2cdcd4b9e7236caa58e986, type: 3}
+    - {fileID: 2800000, guid: a9c2df74d887e7e4ea5b4026740ea815, type: 3}
+    grassHeight: 0.012
+    appearanceStarts: 010000000400000007000000i
+  - id: armory
+    title: Armory
+    description: An armory for outfitting the kingdom's forces.
+    category: 7
+    footprint: {x: 8, y: 8}
+    requiredCastle: 4
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 1
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 60
+        stone: 44
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 35
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 25
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 35
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 40
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 50
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 60
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 75
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 90
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 7542329290571246982, guid: b56166c19fc34dc4584fd9c8fd35363d, type: 3}
+    - {fileID: 5995126594695778606, guid: 0e182c054e3fe074d9abe444717c70d4, type: 3}
+    - {fileID: 8728279329656895815, guid: 39fddaa00e2fcfb46b20f5c51f0caed0, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 24963fbcf0e686d499358f3782c3f8f7, type: 3}
+    - {fileID: 2800000, guid: 32accbf5885198e4ab4aeb6689db1a4c, type: 3}
+    - {fileID: 2800000, guid: 38be20c5114c09645a4c379e13ee16d3, type: 3}
+    grassHeight: 0.012
+    appearanceStarts: 010000000400000007000000i
+  - id: watchtower
+    title: Watchtower
+    description: A tall lookout overlooking the kingdom's approaches.
+    category: 6
+    footprint: {x: 3, y: 3}
+    requiredCastle: 3
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 1
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 42
+        stone: 34
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 5210907557966120326, guid: bc1daa68f32d2fc41bad838afa837dcd, type: 3}
+    - {fileID: 7620570764156023459, guid: be715341b890be84ebef4fb2e44d646f, type: 3}
+    - {fileID: 7806499479075885864, guid: 83d7433fb81b22e48993712cd481c862, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: cb348b7ed37b8d74fa2b56619a800b7d, type: 3}
+    - {fileID: 2800000, guid: 918c62a750c8359489d1f33c0251dacb, type: 3}
+    - {fileID: 2800000, guid: d34899c071d928b429dffbdf90a191fa, type: 3}
+    grassHeight: 0.016
+    appearanceStarts: 010000000400000007000000i
+  - id: marketplace
+    title: Marketplace
+    description: An open-air square lined with stalls and merchant carts.
+    category: 5
+    footprint: {x: 8, y: 8}
+    requiredCastle: 3
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 1
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 52
+        stone: 38
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 25
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 3969820177055201616, guid: 55ed867247145064f8ec383a3416e8fe, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 2ce615e345f45cb40987f661fe6fa3e9, type: 3}
+    grassHeight: 0.04
+    appearanceStarts: 01000000i
+  - id: treasury
+    title: Treasury
+    description: A guarded vault for the kingdom's valuables.
+    category: 5
+    footprint: {x: 7, y: 7}
+    requiredCastle: 1
+    requiredPlayer: 25
+    buildUnavailableReason: 
+    copies: 1
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 65
+        stone: 54
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 35
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 7869046019995504345, guid: 66b930ba548a51b47a86c0b1ef2abd48, type: 3}
+    - {fileID: 5808221047664304434, guid: dfac257a42aef3a49b9aa267f09eab45, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 6a6c7b8ffd09b114ea47de60a46290ce, type: 3}
+    - {fileID: 2800000, guid: 1ed62431af0caf54fb0d010b2979dc5d, type: 3}
+    grassHeight: 0.03
+    appearanceStarts: 0100000005000000i
+  - id: tavern
+    title: Tavern
+    description: A gathering place for villagers and travelers.
+    category: 1
+    footprint: {x: 5, y: 5}
+    requiredCastle: 2
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 1
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 36
+        stone: 24
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 15
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 4950593993988089377, guid: a1c18386bd7bcac43bbc23429a508674, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 6c4c0cc1506762042a1092715847eec2, type: 3}
+    grassHeight: 0.02
+    appearanceStarts: 01000000i
+  - id: hospital
+    title: Hospital
+    description: A place to care for the injured.
+    category: 1
+    footprint: {x: 6, y: 6}
+    requiredCastle: 4
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 1
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 44
+        stone: 34
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 22
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 10
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 12
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 18
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 24
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 36
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 45
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 3685111883090201690, guid: 1938ea3d6d53678428e6264c1b3008af, type: 3}
+    - {fileID: 6315509890486397615, guid: 8856fcdc9925c9d46a6e6a08377bd030, type: 3}
+    - {fileID: 1322501917176515809, guid: 62fa72148ee30ea45b749819288dd386, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 600440f280bb2064c9a06b4201a2cf2f, type: 3}
+    - {fileID: 2800000, guid: 9c4fb90c0aafd684da982c0534e442fc, type: 3}
+    - {fileID: 2800000, guid: 3dbd7fe4750b68547a193d825fa8d6cf, type: 3}
+    grassHeight: 0.02
+    appearanceStarts: 010000000400000007000000i
+  - id: trading_post
+    title: Trading Post
+    description: An outpost for exchanging goods with other kingdoms in multiplayer.
+    category: 5
+    footprint: {x: 8, y: 8}
+    requiredCastle: 5
+    requiredPlayer: 1
+    buildUnavailableReason: Requires multiplayer.
+    copies: 1
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 55
+        stone: 40
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 30
+    upgrades: []
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 643342536845333256, guid: 63d9ac124d2c5d74b9701a072a374056, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: c3c2c999060d1da4bbe38729dd9064d3, type: 3}
+    grassHeight: 0.025
+    appearanceStarts: 01000000i
+  - id: academy
+    title: Academy
+    description: A hall for scholars and the kingdom's records. The research tree will open in a later phase.
+    category: 8
+    footprint: {x: 10, y: 8}
+    requiredCastle: 3
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 1
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 64
+        stone: 50
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 40
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 25
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 35
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 40
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 50
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 60
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 75
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 90
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 7327931264504558783, guid: 5a0def1c560aeb046ab05750a22a1247, type: 3}
+    - {fileID: 8710685235272079506, guid: 9e3e6b7356c4c834abd6dc3350d54f1d, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: b0b3ff775f3af4b4a8981cf8ce5e00e2, type: 3}
+    - {fileID: 2800000, guid: 4ea1fa2dfe2416646846d2f1fad1b137, type: 3}
+    grassHeight: 0.035
+    appearanceStarts: 0100000005000000i
+  - id: military_camp
+    title: Military Camp
+    description: A drill yard and command post. Military research will open in a later phase.
+    category: 8
+    footprint: {x: 10, y: 8}
+    requiredCastle: 4
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 1
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 66
+        stone: 52
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 40
+    upgrades:
+    - cost:
+        wood: 11
+        stone: 7
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 20
+    - cost:
+        wood: 14
+        stone: 9
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 25
+    - cost:
+        wood: 17
+        stone: 11
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 35
+    - cost:
+        wood: 20
+        stone: 13
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 40
+    - cost:
+        wood: 23
+        stone: 15
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 50
+    - cost:
+        wood: 26
+        stone: 17
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 60
+    - cost:
+        wood: 29
+        stone: 19
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 75
+    - cost:
+        wood: 32
+        stone: 21
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 90
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 3740959456288026876, guid: d07068651ab0b4f428f4cee9ab998767, type: 3}
+    - {fileID: 7365840468341233412, guid: 1190a07c0116d9341a6c63ca3100a217, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: e51f8d2d84e5edd41b5f4b9d12eae800, type: 3}
+    - {fileID: 2800000, guid: 0f7b320273d21ce438d916d6a838784a, type: 3}
+    grassHeight: 0.035
+    appearanceStarts: 0100000005000000i
+  - id: garden
+    title: Garden
+    description: A planted courtyard that adds 3 public order.
+    category: 9
+    footprint: {x: 2, y: 2}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 7
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 12
+        stone: 6
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0
+    upgrades: []
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 3572797898327888750, guid: bedc1903eb3b6554e8bb43fecc121d5c, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: b405a398176c1164f958d6dde60de137, type: 3}
+    grassHeight: 0.035
+    appearanceStarts: 01000000i
+  - id: statue
+    title: Statue
+    description: A carved steward that adds 4 public order.
+    category: 9
+    footprint: {x: 2, y: 2}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 7
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 4
+        stone: 16
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0
+    upgrades: []
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 8169814231949983008, guid: 20ad779d46e3d5c40b963619a45c41a0, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 57d923d99b9f76f4cbee51346e9e12be, type: 3}
+    grassHeight: 0.035
+    appearanceStarts: 01000000i
+  - id: fountain
+    title: Fountain
+    description: A stone fountain that adds 5 public order.
+    category: 9
+    footprint: {x: 3, y: 3}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 7
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 12
+        stone: 22
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0
+    upgrades: []
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 7059182014053093176, guid: b0cbbe5bc801eb049b27c6fbbafb4623, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 0dae6b13613bf1746b96021bb7b3fdae, type: 3}
+    grassHeight: 0.035
+    appearanceStarts: 01000000i
+  - id: flag_decoration
+    title: Flag
+    description: A heraldic banner that adds 1 public order.
+    category: 9
+    footprint: {x: 1, y: 1}
+    requiredCastle: 1
+    requiredPlayer: 1
+    buildUnavailableReason: 
+    copies: 7
+    fixedCap: 1
+    inCatalog: 1
+    movable: 1
+    construction:
+      cost:
+        wood: 8
+        stone: 4
+        wheat: 0
+        ironOre: 0
+        food: 0
+        iron: 0
+      seconds: 0
+    upgrades: []
+    production:
+      output: 0
+      input: 0
+      yield: 0
+      additionalYieldPerLevel: 0
+      inputAmount: 0
+      cycleSeconds: 0
+      initialOutputLimit: 0
+      additionalOutputLimitPerLevel: 0
+      initialReserveLimit: 0
+      additionalReserveLimitPerLevel: 0
+    storagePerResource: 0
+    additionalStoragePerLevel: 0
+    models:
+    - {fileID: 4019445432246029931, guid: b79073982e1f1fc4ebc4c1e736bb9274, type: 3}
+    heroPreviews:
+    - {fileID: 2800000, guid: 6eebf2d0fe314ba40a1d465de93e6bfb, type: 3}
+    grassHeight: 0.035
+    appearanceStarts: 01000000i
+  constructionModels:
+  - footprint: {x: 10, y: 10}
+    model: {fileID: 919132149155446097, guid: 1a156e769277e514f916a33a527eb41f, type: 3}
+    material: {fileID: 2100000, guid: a39cdec088631fa408f927fb1b6859e0, type: 2}
+  - footprint: {x: 10, y: 8}
+    model: {fileID: 919132149155446097, guid: 71841c82defc58a439ca416ca7a4123d, type: 3}
+    material: {fileID: 2100000, guid: 4c9cc15163bc0aa44a5889f7621ae531, type: 2}
+  - footprint: {x: 2, y: 2}
+    model: {fileID: 919132149155446097, guid: 7e01c0748661a4c4cac06bdbcc59928d, type: 3}
+    material: {fileID: 2100000, guid: 76a294058951dca44bbf2ac4badad533, type: 2}
+  - footprint: {x: 3, y: 3}
+    model: {fileID: 919132149155446097, guid: 5020276e453181f4cb7ab714848a6ad3, type: 3}
+    material: {fileID: 2100000, guid: 26cee302f66d2474991ac77a84d038db, type: 2}
+  - footprint: {x: 5, y: 5}
+    model: {fileID: 919132149155446097, guid: 1eef5b94121085e458b4a8e96c77d962, type: 3}
+    material: {fileID: 2100000, guid: 36a567df52a6a634c892076cd73ac1df, type: 2}
+  - footprint: {x: 5, y: 7}
+    model: {fileID: 919132149155446097, guid: b3a490a5827713f4f9af8d1046e56356, type: 3}
+    material: {fileID: 2100000, guid: d214b058f7e5e3d41bbe854fe44035b8, type: 2}
+  - footprint: {x: 6, y: 2}
+    model: {fileID: 919132149155446097, guid: 03f001cd19971214b831def34b9fb169, type: 3}
+    material: {fileID: 2100000, guid: 676f777a46605c74bb61d85530482edf, type: 2}
+  - footprint: {x: 6, y: 6}
+    model: {fileID: 919132149155446097, guid: 72227f8d101e644428e944b14b5bdd51, type: 3}
+    material: {fileID: 2100000, guid: 315109b8dc29a7d4b96ed475c75780a0, type: 2}
+  - footprint: {x: 7, y: 7}
+    model: {fileID: 919132149155446097, guid: 39ec794b65acdf84593b3313e2fd2770, type: 3}
+    material: {fileID: 2100000, guid: abebb8d57a46b5549a0cb51a373d8a9a, type: 2}
+  - footprint: {x: 8, y: 8}
+    model: {fileID: 919132149155446097, guid: e08dd29f0c4a5d94089960bb33fa7a61, type: 3}
+    material: {fileID: 2100000, guid: 32408b6d2ff418b4baa7b11ffec3e59a, type: 2}
+  moatModules:
+  - {fileID: 6274333511262240343, guid: c479a648e99b20d4a8052b895065a5b2, type: 3}
+  - {fileID: 6824574950754695917, guid: b636cd33c97c26848b7d311ba489ba9e, type: 3}
+  - {fileID: 6274353522496044404, guid: 21d6cb173a3e1844c812e242dd9d70fe, type: 3}
+  - {fileID: 6573190599892984974, guid: 8deeeb8e7a9339d49939672225db2927, type: 3}
