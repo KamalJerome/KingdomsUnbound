@@ -6,6 +6,7 @@ namespace Kingdoms
     sealed class KingdomAudio : MonoBehaviour
     {
         const int SampleRate = 22050;
+        KingdomAudioSettings volumes;
         AudioSource effects, ambience;
         AudioClip click, placed, completed, unlock, wind;
 
@@ -23,25 +24,26 @@ namespace Kingdoms
                 .62f * Bell(t, 0, 392) + .47f * Bell(t, .12, 493.88) + .43f * Bell(t, .25, 587.33));
         }
 
-        public void StartAmbience()
+        public void StartAmbience(KingdomAudioSettings settings)
         {
+            volumes = settings;
             if (ambience || !Application.isPlaying) return;
             ambience = gameObject.AddComponent<AudioSource>();
             ambience.playOnAwake = false;
             ambience.loop = true;
-            ambience.volume = .21f;
+            ambience.volume = volumes ? volumes.ValleyWind : KingdomAudioSettings.DefaultValleyWind;
             ambience.clip = wind = MakeWind();
             ambience.Play();
         }
 
-        public void Click() => Play(click, .18f);
-        public void Place() => Play(placed, .37f);
-        public void CompleteWork() => Play(completed, .31f);
-        public void Unlock() => Play(unlock, .37f);
+        public void Click() => Play(click, volumes ? volumes.MenuClick : KingdomAudioSettings.DefaultMenuClick);
+        public void Place() => Play(placed, volumes ? volumes.BuildingPlacement : KingdomAudioSettings.DefaultPlacement);
+        public void CompleteWork() => Play(completed, volumes ? volumes.ConstructionComplete : KingdomAudioSettings.DefaultConstructionComplete);
+        public void Unlock() => Play(unlock, volumes ? volumes.LevelUpAndUnlock : KingdomAudioSettings.DefaultMilestone);
 
         void Play(AudioClip clip, float volume)
         {
-            if (effects && clip) effects.PlayOneShot(clip, volume);
+            if (effects && clip && volume > 0f) effects.PlayOneShot(clip, volume);
         }
 
         static AudioClip MakeClip(string name, float seconds, Func<double, double, double> sample)

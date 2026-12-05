@@ -26,7 +26,7 @@ namespace Kingdoms
 
         void Start()
         {
-            gameObject.AddComponent<KingdomAudio>().StartAmbience();
+            gameObject.AddComponent<KingdomAudio>().StartAmbience(catalog.audioSettings);
             var root = (RectTransform)transform;
             AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 1);
             if (PlayerPrefs.HasKey(FullscreenKey)) Screen.fullScreen = PlayerPrefs.GetInt(FullscreenKey) != 0;

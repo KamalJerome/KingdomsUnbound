@@ -154,6 +154,7 @@ namespace Kingdoms
     public sealed class KingdomCatalog : ScriptableObject
     {
         public Materials startingMaterials = new(720, 580);
+        public KingdomAudioSettings audioSettings;
         public Texture2D woodIcon, stoneIcon, wheatIcon, ironOreIcon, foodIcon, ironIcon;
         public Texture2D resourcesEmblem, militaryEmblem, civicEmblem, engineeringEmblem, researchEmblem, defensesEmblem, economyEmblem;
         public Texture2D crownEmblem, shieldEmblem;

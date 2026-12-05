@@ -89,7 +89,7 @@ namespace Kingdoms
             game = owner;
             sound = GetComponent<KingdomAudio>();
             if (!sound && Application.isPlaying) sound = gameObject.AddComponent<KingdomAudio>();
-            if (sound) sound.StartAmbience();
+            if (sound) sound.StartAmbience(game.Catalog.audioSettings);
             var root = (RectTransform)canvas.transform;
             var identity = Panel(root, "Kingdom", TopLeft, new(24, -22), new(322, 74));
             Fill(Rect(identity, "Title Ribbon", TopLeft, new(2, -2), new(318, 37)), Wine, false);

@@ -17,6 +17,7 @@ public static class StarterKingdomAuthoring
 {
     public const string ScenePath = "Assets/Kingdoms/StarterKingdom.unity";
     public const string CatalogPath = "Assets/Kingdoms/BuildingCatalog.asset";
+    public const string AudioSettingsPath = "Assets/Kingdoms/Audio Settings.asset";
     public const string Generated = "Assets/Kingdoms/World";
     const string GateDescription = "A fortified entrance through the kingdom's walls.";
 
@@ -131,6 +132,7 @@ public static class StarterKingdomAuthoring
             Enumerable.Range(1, tiers).Select(tier => StarterBuildingArt.Get(folder, model, tier)).ToArray();
 
         var catalog = ScriptableObject.CreateInstance<KingdomCatalog>();
+        catalog.audioSettings = AssetDatabase.LoadAssetAtPath<KingdomAudioSettings>(AudioSettingsPath);
         var capital = BuildingCategory.Government;
         var production = BuildingCategory.Production;
         var processing = BuildingCategory.Processing;
